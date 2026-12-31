@@ -11,6 +11,7 @@ import { TOPICS, type TopicId } from "@/lib/topics";
 import { TOPIC_EDGES } from "@/lib/topicEdges";
 import { TOPIC_HUBS } from "@/lib/topicHubs";
 import { TOPIC_LINKS } from "@/lib/topicLinks";
+import { relatedTopics } from "@/lib/relatedTopics";
 import { ATLAS } from "@/lib/i18n/atlas";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
@@ -105,6 +106,18 @@ describe("topic links", () => {
         expect(l.label.length).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("related explorers", () => {
+  it("every topic is linked from at least two other topics", () => {
+    const inbound = new Map<TopicId, number>(TOPIC_IDS.map((id) => [id, 0]));
+    for (const id of TOPIC_IDS) {
+      const related = relatedTopics(id);
+      expect(related).not.toContain(id);
+      for (const r of related) inbound.set(r, inbound.get(r)! + 1);
+    }
+    expect([...inbound].filter(([, n]) => n < 2)).toEqual([]);
   });
 });
 

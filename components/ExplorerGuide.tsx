@@ -5,7 +5,7 @@ import Link from "@/components/LocaleLink";
 import { Formula } from "@/components/Formula";
 import { useI18n } from "@/lib/i18n/context";
 import { TOPICS } from "@/lib/topics";
-import { TOPIC_NEIGHBORS } from "@/lib/topicEdges";
+import { relatedTopics } from "@/lib/relatedTopics";
 import { TOPIC_SUBROUTES } from "@/lib/seo/routes";
 import { roomTitle } from "@/lib/seo/roomTitles";
 import {
@@ -117,7 +117,7 @@ function RelatedRooms({ storyHref, label }: { storyHref: string; label: string }
   const { a, locale } = useI18n();
   const topic = TOPICS.find((t) => t.href === storyHref);
   if (!topic) return null;
-  const rooms = (TOPIC_NEIGHBORS[topic.id] ?? []).flatMap((id) =>
+  const rooms = relatedTopics(topic.id).flatMap((id) =>
     (TOPIC_SUBROUTES[id] ?? []).slice(0, 1).map((sub) => ({
       href: `/${id}/${sub}`,
       title: roomTitle(`${id}/${sub}`, locale) ?? a.topics[id].title,
