@@ -10,6 +10,7 @@ import { localePath } from "@/lib/i18n/paths";
 import { ATLAS } from "@/lib/i18n/atlas";
 import type { ExplorerGuide } from "@/lib/explorer-guides/types";
 import { TOPIC_SEO } from "@/lib/seo/descriptions";
+import { roomTitle } from "@/lib/seo/roomTitles";
 
 export const SITE_URL = "https://foldscape.zauberware.com";
 
@@ -75,6 +76,8 @@ interface PageMetaOptions {
   locale?: Locale;
   /** Locales this page really exists in; defaults to all of them. */
   locales?: readonly Locale[];
+  /** Social card for routes without an opengraph-image file of their own. */
+  image?: string;
 }
 
 // Titles carry the site suffix explicitly via `absolute`: the root title
@@ -84,7 +87,7 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  { type = "website", locale = DEFAULT_LOCALE, locales = LOCALES }: PageMetaOptions = {},
+  { type = "website", locale = DEFAULT_LOCALE, locales = LOCALES, image }: PageMetaOptions = {},
 ): Metadata {
   const url = localePath(locale, path);
   // A locale outside `locales` still renders (its UI chrome is translated)
@@ -102,11 +105,13 @@ export function pageMetadata(
       siteName: "Foldscape",
       type,
       locale: OG_LOCALE[locale],
+      ...(image && { images: [image] }),
     },
     twitter: {
       card: "summary_large_image",
       title: `${title}${TITLE_SUFFIX}`,
       description,
+      ...(image && { images: [image] }),
     },
     alternates: {
       canonical: url,
@@ -239,7 +244,8 @@ export function topicSubpageMetadata(
   // French sets a space before a colon.
   const sep = locale === "fr" ? " : " : ": ";
   const room = locales.includes(locale) ? roomLabel(sub, label, locale) : label;
-  return pageMetadata(`${topic.href}/${sub}`, `${title}${sep}${room}`, description, {
+  const searchTitle = roomTitle(`${id}/${sub}`, locale) ?? `${title}${sep}${room}`;
+  return pageMetadata(`${topic.href}/${sub}`, searchTitle, description, {
     locale,
     locales,
   });

@@ -9,6 +9,7 @@ import { palette } from "@/lib/visual/palette";
 import { TITLE_SUFFIX, languageAlternates } from "@/lib/og/metadata";
 import { JsonLd, siteJsonLd } from "@/lib/seo/jsonld";
 import { ATLAS } from "@/lib/i18n/atlas";
+import { MESSAGES } from "@/lib/i18n/messages";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/types";
 import { localePath, resolveLocale, type LocaleParams } from "@/lib/i18n/paths";
 
@@ -104,7 +105,7 @@ export default async function RootLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-signal-violet focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest2 focus:text-ink-950"
         >
-          Skip to main content
+          {MESSAGES[locale].nav.skipToMain}
         </a>
         {/* The Suspense boundary is kept so an async client hook below the
             provider cannot take the whole shell down. */}

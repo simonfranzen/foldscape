@@ -1,0 +1,12 @@
+# Custom headers for AWS Amplify Hosting. Files under public/ are otherwise
+# served with max-age=5, so every visit downloads the fonts again. The names
+# carry no content hash: rename a file when its content changes.
+customHeaders:
+  - pattern: "/fonts/*"
+    headers:
+      - key: "Cache-Control"
+        value: "public, max-age=2592000"
+  - pattern: "/icons/*"
+    headers:
+      - key: "Cache-Control"
+        value: "public, max-age=604800"

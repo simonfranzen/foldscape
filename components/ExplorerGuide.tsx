@@ -4,6 +4,10 @@ import { useRef, useState } from "react";
 import Link from "@/components/LocaleLink";
 import { Formula } from "@/components/Formula";
 import { useI18n } from "@/lib/i18n/context";
+import { TOPICS } from "@/lib/topics";
+import { relatedTopics } from "@/lib/relatedTopics";
+import { TOPIC_SUBROUTES } from "@/lib/seo/routes";
+import { roomTitle } from "@/lib/seo/roomTitles";
 import {
   guideFor,
   type ExplorerGuide,
@@ -12,15 +16,55 @@ import {
 
 const GUIDE_ID = "how-it-works";
 
-const LABELS: Record<string, { help: string; close: string; story: string }> = {
-  en: { help: "How does this work?", close: "Close", story: "Read the full story" },
-  de: { help: "Wie funktioniert das?", close: "Schließen", story: "Zur ganzen Geschichte" },
-  es: { help: "¿Cómo funciona esto?", close: "Cerrar", story: "Leer la historia completa" },
-  fr: { help: "Comment ça marche ?", close: "Fermer", story: "Lire toute l'histoire" },
-  it: { help: "Come funziona?", close: "Chiudi", story: "Leggi tutta la storia" },
-  pt: { help: "Como funciona?", close: "Fechar", story: "Ler a história completa" },
-  sv: { help: "Hur fungerar det här?", close: "Stäng", story: "Läs hela berättelsen" },
-  no: { help: "Hvordan fungerer dette?", close: "Lukk", story: "Les hele historien" },
+const LABELS: Record<string, { help: string; close: string; story: string; related: string }> = {
+  en: {
+    help: "How does this work?",
+    close: "Close",
+    story: "Read the full story",
+    related: "Related explorers",
+  },
+  de: {
+    help: "Wie funktioniert das?",
+    close: "Schließen",
+    story: "Zur ganzen Geschichte",
+    related: "Verwandte Explorer",
+  },
+  es: {
+    help: "¿Cómo funciona esto?",
+    close: "Cerrar",
+    story: "Leer la historia completa",
+    related: "Exploradores relacionados",
+  },
+  fr: {
+    help: "Comment ça marche ?",
+    close: "Fermer",
+    story: "Lire toute l'histoire",
+    related: "Explorateurs associés",
+  },
+  it: {
+    help: "Come funziona?",
+    close: "Chiudi",
+    story: "Leggi tutta la storia",
+    related: "Esploratori correlati",
+  },
+  pt: {
+    help: "Como funciona?",
+    close: "Fechar",
+    story: "Ler a história completa",
+    related: "Exploradores relacionados",
+  },
+  sv: {
+    help: "Hur fungerar det här?",
+    close: "Stäng",
+    story: "Läs hela berättelsen",
+    related: "Relaterade utforskare",
+  },
+  no: {
+    help: "Hvordan fungerer dette?",
+    close: "Lukk",
+    story: "Les hele historien",
+    related: "Relaterte utforskere",
+  },
 };
 const labelsFor = (locale: string) => LABELS[locale] ?? LABELS.en;
 
@@ -67,6 +111,40 @@ function GuideBody({ c, headingLevel }: { c: ExplorerGuideContent; headingLevel:
   );
 }
 
+// Links from room to room. Without them an explorer is only reachable from its
+// own story page, and search engines treat it as a dead end.
+function RelatedRooms({ storyHref, label }: { storyHref: string; label: string }) {
+  const { a, locale } = useI18n();
+  const topic = TOPICS.find((t) => t.href === storyHref);
+  if (!topic) return null;
+  const rooms = relatedTopics(topic.id).flatMap((id) =>
+    (TOPIC_SUBROUTES[id] ?? []).slice(0, 1).map((sub) => ({
+      href: `/${id}/${sub}`,
+      title: roomTitle(`${id}/${sub}`, locale) ?? a.topics[id].title,
+    })),
+  );
+  if (rooms.length === 0) return null;
+  return (
+    <nav aria-label={label} className="mt-16">
+      <h2 className="mb-4 font-mono text-[11px] uppercase tracking-widest2 text-signal-violet">
+        {label}
+      </h2>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {rooms.map((r) => (
+          <li key={r.href}>
+            <Link
+              href={r.href}
+              className="hairline block h-full rounded-md border p-4 text-ink-200 transition-colors hover:border-signal-violet/40 hover:text-signal-violet"
+            >
+              {r.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 // Long-form explanation below the playground. It is always rendered (not
 // lazily, not collapsed) because this text is what makes the explorer route
 // worth indexing; the help modal only re-presents the same content.
@@ -100,6 +178,7 @@ export function ExplorerGuideSection({
         >
           {l.story}
         </Link>
+        <RelatedRooms storyHref={storyHref} label={l.related} />
       </div>
     </section>
   );

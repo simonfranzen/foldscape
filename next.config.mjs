@@ -30,7 +30,14 @@ const nextConfig = {
       },
       // English has no prefix; /en/... must not exist as a second URL.
       { source: "/en", destination: "/", permanent: true },
-      { source: "/en/:path*", destination: "/:path*", permanent: true },
+      // Social cards are the exception: Next writes their URLs with the
+      // internal /en prefix into og:image, and not every scraper follows a
+      // redirect.
+      {
+        source: "/en/:path((?!.*opengraph-image).*)",
+        destination: "/:path",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

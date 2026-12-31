@@ -11,11 +11,14 @@ import { TOPICS, type TopicId } from "@/lib/topics";
 import { TOPIC_EDGES } from "@/lib/topicEdges";
 import { TOPIC_HUBS } from "@/lib/topicHubs";
 import { TOPIC_LINKS } from "@/lib/topicLinks";
+import { relatedTopics } from "@/lib/relatedTopics";
 import { ATLAS } from "@/lib/i18n/atlas";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
 import { TOPIC_SEO } from "@/lib/seo/descriptions";
+import { ROOM_TITLES } from "@/lib/seo/roomTitles";
+import { TOPIC_SUBROUTES } from "@/lib/seo/routes";
 import { serializeJsonLd, topicJsonLd } from "@/lib/seo/jsonld";
 
 const TOPIC_IDS = TOPICS.map((t) => t.id);
@@ -106,6 +109,18 @@ describe("topic links", () => {
   });
 });
 
+describe("related explorers", () => {
+  it("every topic is linked from at least two other topics", () => {
+    const inbound = new Map<TopicId, number>(TOPIC_IDS.map((id) => [id, 0]));
+    for (const id of TOPIC_IDS) {
+      const related = relatedTopics(id);
+      expect(related).not.toContain(id);
+      for (const r of related) inbound.set(r, inbound.get(r)! + 1);
+    }
+    expect([...inbound].filter(([, n]) => n < 2)).toEqual([]);
+  });
+});
+
 describe("topic hubs", () => {
   it("hub count is bounded by HUBS_PER_CATEGORY × #categories", () => {
     expect(TOPIC_HUBS.size).toBeLessThanOrEqual(HUBS_PER_CATEGORY * CATEGORIES.length);
@@ -181,6 +196,16 @@ describe("search metadata", () => {
       }
     });
   }
+
+  it("every room has its own search title that fits a result line", () => {
+    const rooms = TOPIC_IDS.flatMap((id) => (TOPIC_SUBROUTES[id] ?? []).map((s) => `${id}/${s}`));
+    expect(Object.keys(ROOM_TITLES).sort()).toEqual(rooms.sort());
+    for (const lang of ["en", "de"] as const) {
+      const titles = rooms.map((r) => ROOM_TITLES[r][lang]);
+      expect(titles.filter((t) => t.length > 53)).toEqual([]);
+      expect(new Set(titles).size).toBe(titles.length);
+    }
+  });
 
   it("JSON-LD escapes < so it cannot close the script tag", () => {
     const out = serializeJsonLd({ name: "</script><b>" });
