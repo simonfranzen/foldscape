@@ -10,6 +10,8 @@ import { TOPIC_LINKS } from "@/lib/topicLinks";
 import { TOPIC_APPLICATIONS } from "@/lib/topicApplications";
 import { TOPICS } from "@/lib/topics";
 import type { TopicId } from "@/lib/topics";
+import { ShortAnswersPanel } from "@/components/ShortAnswersPanel";
+import type { ShortAnswers } from "@/lib/short-answers/types";
 
 interface Props {
   page: StoryPage;
@@ -31,6 +33,7 @@ interface Props {
   // between the title block and the formula card. When provided, it replaces
   // the generic page identity and is what makes the room feel like itself.
   signature?: React.ReactNode;
+  shortAnswers?: ShortAnswers;
   children?: React.ReactNode;
 }
 
@@ -48,6 +51,7 @@ export function StoryPageShell({
   finalLabel,
   furtherReading,
   signature,
+  shortAnswers,
   children,
 }: Props) {
   const { u, locale } = useI18n();
@@ -155,6 +159,8 @@ export function StoryPageShell({
           </div>
         </Reveal>
       </section>
+
+      {shortAnswers && <ShortAnswersPanel answers={shortAnswers} accent={accent} />}
 
       {/* Anchor target for the hero's "Discover the story" CTA. Sits
           just before the topic-specific long-form prose. The global

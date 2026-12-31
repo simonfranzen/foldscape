@@ -3,6 +3,8 @@
 import Link from "@/components/LocaleLink";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/mandelbrot";
+import { ShortAnswersPanel } from "@/components/ShortAnswersPanel";
 import { MandelOrbitDemo } from "@/components/MandelOrbitDemo";
 import { MandelMini } from "@/components/MandelMini";
 import { MandelCDragger } from "@/components/MandelCDragger";
@@ -1183,6 +1185,8 @@ export default function MandelbrotStory() {
           </div>
         </Reveal>
       </section>
+
+      <ShortAnswersPanel answers={SHORT_ANSWERS} accent="text-signal-coral" />
 
       {/* Encounter: three approachable cards */}
       <section className="mx-auto mb-32 max-w-5xl space-y-10">

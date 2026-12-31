@@ -4,6 +4,7 @@ import Link from "@/components/LocaleLink";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/wang";
 import { WangTileGrid } from "@/components/WangTileGrid";
 import { WangAperiodicTiler } from "@/components/WangAperiodicTiler";
 import { palette } from "@/lib/visual/palette";
@@ -902,6 +903,7 @@ export default function WangStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/wang/explorer"
       accent={ACCENT}

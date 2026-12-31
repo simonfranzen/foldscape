@@ -247,7 +247,7 @@ const de: AtlasDict = {
       body: "Nimm ein Bild und streue ein wenig Gauß-Rauschen darüber. Wiederhole das tausendmal, und es bleibt nur noch Rauschen. Lerne nun die Umkehrung: Gegeben reines Rauschen, sage die leicht weniger verrauschte Version voraus. Stapele tausend solcher Schritte und du erzeugst aus reinem Zufall völlig neue Bilder. Das ist die ganze Idee hinter Stable Diffusion, Midjourney und DALL·E: eine Markov-Kette, die gelernt hat, die Wärmegleichung rückwärts zu laufen.",
     },
     nand: {
-      title: "Der Sheffer-Strich",
+      title: "NAND-Gatter und Sheffer-Strich",
       tagline: "Ein Gatter genügt für die gesamte digitale Logik",
       body: "Das NAND-Gatter (a ↑ b = ¬(a ∧ b)) ist allein funktional vollständig: Jede boolesche Verknüpfung (UND, ODER, NICHT, XOR, alles) lässt sich aus NANDs bauen. Genau deshalb sind ganze Computerchips physikalisch ein Meer aus NAND-Gattern. Das Resultat geht auf Henry Sheffer in den 1910ern zurück.",
     },

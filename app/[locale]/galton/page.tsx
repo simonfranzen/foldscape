@@ -4,6 +4,7 @@ import Link from "@/components/LocaleLink";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/galton";
 import { GaltonInlineSim } from "@/components/GaltonInlineSim";
 import { GaltonNormalOverlay } from "@/components/GaltonNormalOverlay";
 import type { Locale } from "@/lib/i18n/types";
@@ -936,6 +937,7 @@ export default function GaltonStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/galton/explorer"
       accent={ACCENT}
