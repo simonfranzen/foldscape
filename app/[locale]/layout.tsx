@@ -27,7 +27,7 @@ const serif = Cormorant_Garamond({
 const SITE_URL = "https://foldscape.zauberware.com";
 const SITE_TITLE = "Foldscape · an atlas of mathematical curiosities";
 const SITE_DESCRIPTION =
-  "An interactive atlas of mathematical curiosities: fractals, chaos, logic and computation. Explore the Mandelbrot set, Conway's Game of Life, Lorenz, Fourier and more.";
+  "An interactive atlas of mathematical curiosities: fractals, chaos, logic and computation. Explore the Mandelbrot set, Conway's Game of Life, Lorenz and Fourier.";
 
 // Home-page search copy per locale.
 function siteCopy(locale: Locale): { title: string; description: string } {
