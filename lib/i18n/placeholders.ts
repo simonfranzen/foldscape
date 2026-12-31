@@ -1,6 +1,6 @@
-// Shared placeholder topic copy. The 15 second-wave topics use these
-// English-only descriptions across all locales; localised versions can be
-// dropped in per-locale by spreading after this map.
+// English topic copy for the second-wave topics. Every translated dictionary
+// spreads this map first and overrides each entry; a test fails when one is
+// left in English.
 
 export interface TopicMeta {
   title: string;

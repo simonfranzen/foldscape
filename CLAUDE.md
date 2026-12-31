@@ -92,7 +92,7 @@ KaTeX fonts are loaded from `public/fonts/` (the four hot variants are copied lo
 
 1. Add `TopicId` and a `TOPICS` entry in `lib/topics.ts`.
 2. Optionally add affinity edges in `lib/topicEdges.ts`.
-3. Atlas-card copy → either fill in `lib/i18n/atlas.ts` per locale, or rely on the EN fallback in `lib/i18n/placeholders.ts`.
+3. Atlas-card copy → EN in `lib/i18n/placeholders.ts`, the other seven locales in `lib/i18n/atlas.ts` (a test rejects cards left in English).
 4. `app/[locale]/<topic>/page.tsx`: start from `app/[locale]/apollonian/page.tsx` (simple) or `app/[locale]/banach/page.tsx` (full inline `RICH_STORY` pattern). Use `<StoryPageShell>` for the hero; pass a `signature` if the topic has a hero artefact.
 5. `app/[locale]/<topic>/explorer/page.tsx` for the interactive room, plus `lib/explorer-guides/<topic>.ts` (EN + DE) wired in via `ExplorerGuideSection` / `ExplorerHelpButton`, and `layout.tsx` files with `generateMetadata` (copy `app/[locale]/lorenz/`). Register the sub-room in `lib/seo/routes.ts` and give it an EN and DE search title in `lib/seo/roomTitles.ts`. Meta descriptions go into `lib/seo/descriptions.ts` (EN) and `lib/seo/descriptions.localised.ts` (the other seven).
 6. Demo components under `components/<Topic>...tsx`.
