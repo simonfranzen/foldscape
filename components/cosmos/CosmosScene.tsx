@@ -30,7 +30,7 @@ import { SCENES } from "@/lib/cosmos/scenes";
 import { COSMOS } from "@/lib/i18n/cosmos";
 
 export function CosmosScene() {
-  const { a, locale } = useI18n();
+  const { a, t, locale } = useI18n();
   const cosmos = COSMOS[locale];
 
   // Per-category scroll progress (0..1) reported by each ConstellationScene.
@@ -157,7 +157,7 @@ export function CosmosScene() {
         href="#overview"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-signal-violet focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest2 focus:text-ink-950"
       >
-        Skip to atlas overview
+        {t.nav.skipToAtlas}
       </a>
 
       {/* Fixed backdrops */}

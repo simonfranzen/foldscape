@@ -10,6 +10,8 @@ import { localePath } from "@/lib/i18n/paths";
 import { ATLAS } from "@/lib/i18n/atlas";
 import type { ExplorerGuide } from "@/lib/explorer-guides/types";
 import { TOPIC_SEO } from "@/lib/seo/descriptions";
+import { LOCALISED_DESCRIPTIONS } from "@/lib/seo/descriptions.localised";
+import { roomTitle } from "@/lib/seo/roomTitles";
 
 export const SITE_URL = "https://foldscape.zauberware.com";
 
@@ -75,6 +77,8 @@ interface PageMetaOptions {
   locale?: Locale;
   /** Locales this page really exists in; defaults to all of them. */
   locales?: readonly Locale[];
+  /** Social card for routes without an opengraph-image file of their own. */
+  image?: string;
 }
 
 // Titles carry the site suffix explicitly via `absolute`: the root title
@@ -84,7 +88,7 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  { type = "website", locale = DEFAULT_LOCALE, locales = LOCALES }: PageMetaOptions = {},
+  { type = "website", locale = DEFAULT_LOCALE, locales = LOCALES, image }: PageMetaOptions = {},
 ): Metadata {
   const url = localePath(locale, path);
   // A locale outside `locales` still renders (its UI chrome is translated)
@@ -102,11 +106,13 @@ export function pageMetadata(
       siteName: "Foldscape",
       type,
       locale: OG_LOCALE[locale],
+      ...(image && { images: [image] }),
     },
     twitter: {
       card: "summary_large_image",
       title: `${title}${TITLE_SUFFIX}`,
       description,
+      ...(image && { images: [image] }),
     },
     alternates: {
       canonical: url,
@@ -116,14 +122,6 @@ export function pageMetadata(
   };
 }
 
-// Cut at a word boundary so a description never ends mid-word.
-function clip(text: string, max = 158): string {
-  const t = text.replace(/\s+/g, " ").trim();
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
-}
-
 // Search-facing title and description for a story page. The title falls back
 // to the atlas card title; the description falls back to the tagline only
 // if a topic was added without an entry in TOPIC_SEO.
@@ -131,14 +129,11 @@ export function topicSeoCopy(
   id: TopicId,
   locale: Locale = DEFAULT_LOCALE,
 ): { title: string; description: string } {
-  // The hand-written search copy exists in English only; other locales use
-  // their translated atlas card (title, then tagline and body as description).
   if (locale !== DEFAULT_LOCALE) {
-    const card = ATLAS[locale].topics[id];
-    if (card?.title) {
-      const lead = /[.!?…]$/.test(card.tagline) ? card.tagline : `${card.tagline}.`;
-      return { title: card.title, description: clip(`${lead} ${card.body}`) };
-    }
+    return {
+      title: ATLAS[locale].topics[id].title,
+      description: LOCALISED_DESCRIPTIONS[locale][id],
+    };
   }
   const { title, tagline } = getTopicCopy(id);
   const seo = TOPIC_SEO[id];
@@ -239,7 +234,8 @@ export function topicSubpageMetadata(
   // French sets a space before a colon.
   const sep = locale === "fr" ? " : " : ": ";
   const room = locales.includes(locale) ? roomLabel(sub, label, locale) : label;
-  return pageMetadata(`${topic.href}/${sub}`, `${title}${sep}${room}`, description, {
+  const searchTitle = roomTitle(`${id}/${sub}`, locale) ?? `${title}${sep}${room}`;
+  return pageMetadata(`${topic.href}/${sub}`, searchTitle, description, {
     locale,
     locales,
   });

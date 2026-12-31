@@ -292,8 +292,8 @@ export const TOPIC_LINKS: Record<TopicId, TopicLink[]> = {
   gabrielshorn: [
     { label: "Wikipedia: Gabriel's Horn", href: "https://en.wikipedia.org/wiki/Gabriel%27s_horn" },
     {
-      label: "Torricelli, E. (1641): De solido hyperbolico acuto",
-      href: "https://en.wikipedia.org/wiki/De_solido_hyperbolico_acuto",
+      label: "MacTutor: Evangelista Torricelli and the acute hyperbolic solid",
+      href: "https://mathshistory.st-andrews.ac.uk/Biographies/Torricelli/",
     },
     {
       label: "Wikipedia: Painter's paradox",
@@ -441,8 +441,8 @@ export const TOPIC_LINKS: Record<TopicId, TopicLink[]> = {
       href: "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
     },
     {
-      label: "Gödel, K. (1931): Über formal unentscheidbare Sätze (PDF)",
-      href: "https://monoskop.org/images/9/93/Kurt_G%C3%B6del_On_Formally_Undecidable_Propositions_of_Principia_Mathematica_and_Related_Systems.pdf",
+      label: "Gödel, K. (1931): Über formal unentscheidbare Sätze",
+      href: "https://doi.org/10.1007/BF01700692",
     },
     {
       label: "Smullyan, R.: Gödel's Incompleteness Theorems (Oxford, 1992)",
@@ -467,7 +467,7 @@ export const TOPIC_LINKS: Record<TopicId, TopicLink[]> = {
     },
     {
       label: "Clay Mathematics Institute: P vs NP",
-      href: "https://www.claymath.org/millennium-problems/p-vs-np-problem/",
+      href: "https://www.claymath.org/millennium/p-vs-np/",
     },
     {
       label: "Cook, S. (1971): The complexity of theorem-proving procedures",
@@ -493,8 +493,8 @@ export const TOPIC_LINKS: Record<TopicId, TopicLink[]> = {
     { label: "Wikipedia: Möbius strip", href: "https://en.wikipedia.org/wiki/M%C3%B6bius_strip" },
     { label: "Wikipedia: Klein bottle", href: "https://en.wikipedia.org/wiki/Klein_bottle" },
     {
-      label: "Listing, J. B. (1862): original Möbius / Listing paper",
-      href: "https://archive.org/details/dervorstudienzur00list",
+      label: "Listing, J. B. (1862): Der Census räumlicher Complexe",
+      href: "https://archive.org/details/bub_gb_WNvNAAAAMAAJ",
     },
   ],
   eulerchar: [
@@ -590,7 +590,7 @@ export const TOPIC_LINKS: Record<TopicId, TopicLink[]> = {
     },
     {
       label: "Riemann, B. (1859): Über die Anzahl der Primzahlen unter einer gegebenen Größe",
-      href: "https://www.claymath.org/library/historical/riemann/Wirkungen.pdf",
+      href: "https://de.wikisource.org/wiki/%C3%9Cber_die_Anzahl_der_Primzahlen_unter_einer_gegebenen_Gr%C3%B6%C3%9Fe",
     },
     {
       label: "Clay Mathematics Institute: Riemann Hypothesis Millennium Problem",

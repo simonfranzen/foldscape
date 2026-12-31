@@ -5,7 +5,7 @@
 import type { Locale } from "./types";
 
 export type Dict = {
-  nav: { imprint: string; language: string };
+  nav: { imprint: string; language: string; skipToMain: string; skipToAtlas: string };
   footer: { imprint: string; privacy: string; license: string; copyright: string };
   imprint: {
     title: string;
@@ -28,6 +28,8 @@ const en: Dict = {
   nav: {
     imprint: "Imprint",
     language: "Language",
+    skipToMain: "Skip to main content",
+    skipToAtlas: "Skip to atlas overview",
   },
   footer: {
     imprint: "Imprint",
@@ -57,6 +59,8 @@ const de: Dict = {
   nav: {
     imprint: "Impressum",
     language: "Sprache",
+    skipToMain: "Zum Hauptinhalt springen",
+    skipToAtlas: "Zur Atlas-Übersicht springen",
   },
   footer: {
     imprint: "Impressum",
@@ -86,6 +90,8 @@ const es: Dict = {
   nav: {
     imprint: "Aviso legal",
     language: "Idioma",
+    skipToMain: "Saltar al contenido principal",
+    skipToAtlas: "Saltar a la vista general del atlas",
   },
   footer: {
     imprint: "Aviso legal",
@@ -115,6 +121,8 @@ const fr: Dict = {
   nav: {
     imprint: "Mentions légales",
     language: "Langue",
+    skipToMain: "Aller au contenu principal",
+    skipToAtlas: "Aller à la vue d'ensemble de l'atlas",
   },
   footer: {
     imprint: "Mentions légales",
@@ -144,6 +152,8 @@ const it: Dict = {
   nav: {
     imprint: "Note legali",
     language: "Lingua",
+    skipToMain: "Vai al contenuto principale",
+    skipToAtlas: "Vai alla panoramica dell'atlante",
   },
   footer: {
     imprint: "Note legali",
@@ -173,6 +183,8 @@ const pt: Dict = {
   nav: {
     imprint: "Aviso legal",
     language: "Idioma",
+    skipToMain: "Saltar para o conteúdo principal",
+    skipToAtlas: "Saltar para a vista geral do atlas",
   },
   footer: {
     imprint: "Aviso legal",
@@ -202,6 +214,8 @@ const sv: Dict = {
   nav: {
     imprint: "Juridisk info",
     language: "Språk",
+    skipToMain: "Hoppa till huvudinnehållet",
+    skipToAtlas: "Hoppa till atlasöversikten",
   },
   footer: {
     imprint: "Juridisk info",
@@ -231,6 +245,8 @@ const no: Dict = {
   nav: {
     imprint: "Juridisk info",
     language: "Språk",
+    skipToMain: "Hopp til hovedinnholdet",
+    skipToAtlas: "Hopp til atlasoversikten",
   },
   footer: {
     imprint: "Juridisk info",

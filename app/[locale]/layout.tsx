@@ -9,6 +9,8 @@ import { palette } from "@/lib/visual/palette";
 import { TITLE_SUFFIX, languageAlternates } from "@/lib/og/metadata";
 import { JsonLd, siteJsonLd } from "@/lib/seo/jsonld";
 import { ATLAS } from "@/lib/i18n/atlas";
+import { LOCALISED_DESCRIPTIONS } from "@/lib/seo/descriptions.localised";
+import { MESSAGES } from "@/lib/i18n/messages";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/types";
 import { localePath, resolveLocale, type LocaleParams } from "@/lib/i18n/paths";
 
@@ -25,17 +27,17 @@ const serif = Cormorant_Garamond({
 const SITE_URL = "https://foldscape.zauberware.com";
 const SITE_TITLE = "Foldscape · an atlas of mathematical curiosities";
 const SITE_DESCRIPTION =
-  "An interactive atlas of mathematical curiosities: fractals, chaos, logic and computation. Explore the Mandelbrot set, Conway's Game of Life, Lorenz, Fourier and more.";
+  "An interactive atlas of mathematical curiosities: fractals, chaos, logic and computation. Explore the Mandelbrot set, Conway's Game of Life, Lorenz and Fourier.";
 
-// Home-page copy per locale. English keeps its hand-written search copy;
-// the other locales reuse their translated landing text.
+// Home-page search copy per locale.
 function siteCopy(locale: Locale): { title: string; description: string } {
   if (locale === DEFAULT_LOCALE) return { title: SITE_TITLE, description: SITE_DESCRIPTION };
-  const { pretitle, subtitle, hook } = ATLAS[locale].landing;
+  const { pretitle } = ATLAS[locale].landing;
   const tagline = pretitle.replace(/^Foldscape:\s*/, "");
-  const text = `${subtitle} ${hook}`.replace(/\s+/g, " ").trim();
-  const description = text.length <= 158 ? text : `${text.slice(0, text.lastIndexOf(" ", 157))}…`;
-  return { title: `Foldscape · ${tagline}`, description };
+  return {
+    title: `Foldscape · ${tagline}`,
+    description: LOCALISED_DESCRIPTIONS[locale].home,
+  };
 }
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -104,7 +106,7 @@ export default async function RootLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-signal-violet focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest2 focus:text-ink-950"
         >
-          Skip to main content
+          {MESSAGES[locale].nav.skipToMain}
         </a>
         {/* The Suspense boundary is kept so an async client hook below the
             provider cannot take the whole shell down. */}

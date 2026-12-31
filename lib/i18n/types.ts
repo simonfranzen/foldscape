@@ -12,4 +12,4 @@ export const LOCALE_LABELS: Record<Locale, { native: string; flag: string }> = {
   no: { native: "Norsk", flag: "NO" },
 };
 
-export const DEFAULT_LOCALE: Locale = "en";
+export const DEFAULT_LOCALE = "en" satisfies Locale;
