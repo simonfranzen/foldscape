@@ -2,7 +2,6 @@
 
 import { Reveal } from "@/components/Reveal";
 import { useI18n } from "@/lib/i18n/context";
-import { TOPIC_APPLICATIONS } from "@/lib/topicApplications";
 import type { TopicId } from "@/lib/topics";
 
 // "Where you meet it" panel, shared between StoryPageShell and the
@@ -17,8 +16,8 @@ interface Props {
 }
 
 export function TopicApplications({ topicId, accent }: Props) {
-  const { u, locale } = useI18n();
-  const applications = TOPIC_APPLICATIONS[locale]?.[topicId] ?? TOPIC_APPLICATIONS.en[topicId];
+  const { u, applications: allApplications } = useI18n();
+  const applications = allApplications[topicId];
   if (!applications || applications.length === 0) return null;
   return (
     <Reveal>

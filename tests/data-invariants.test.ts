@@ -13,6 +13,15 @@ import { TOPIC_HUBS } from "@/lib/topicHubs";
 import { TOPIC_LINKS } from "@/lib/topicLinks";
 import { relatedTopics } from "@/lib/relatedTopics";
 import { ATLAS } from "@/lib/i18n/atlas";
+import { applications as en } from "@/lib/i18n/applications.en";
+import { applications as de } from "@/lib/i18n/applications.de";
+import { applications as es } from "@/lib/i18n/applications.es";
+import { applications as fr } from "@/lib/i18n/applications.fr";
+import { applications as it_ } from "@/lib/i18n/applications.it";
+import { applications as pt } from "@/lib/i18n/applications.pt";
+import { applications as sv } from "@/lib/i18n/applications.sv";
+import { applications as no } from "@/lib/i18n/applications.no";
+
 import { MESSAGES } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
@@ -265,5 +274,14 @@ describe("no dashes as punctuation", () => {
     };
     for (const d of ["app", "components", "lib", "tests"]) walk(join(REPO_ROOT, d));
     expect(hits.slice(0, 20)).toEqual([]);
+  });
+});
+
+describe("topic applications", () => {
+  it("cover the same topics in every locale, since there is no English fallback", () => {
+    const topics = Object.keys(en).sort();
+    for (const applications of [de, es, fr, it_, pt, sv, no]) {
+      expect(Object.keys(applications).sort()).toEqual(topics);
+    }
   });
 });

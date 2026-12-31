@@ -7,7 +7,6 @@ import { RelatedTopics } from "@/components/RelatedTopics";
 import { useI18n } from "@/lib/i18n/context";
 import type { StoryPage } from "@/lib/i18n/stories";
 import { TOPIC_LINKS } from "@/lib/topicLinks";
-import { TOPIC_APPLICATIONS } from "@/lib/topicApplications";
 import { TOPICS } from "@/lib/topics";
 import type { TopicId } from "@/lib/topics";
 import { ShortAnswersPanel } from "@/components/ShortAnswersPanel";
@@ -54,15 +53,13 @@ export function StoryPageShell({
   shortAnswers,
   children,
 }: Props) {
-  const { u, locale } = useI18n();
+  const { u, applications: allApplications } = useI18n();
   // Auto-look up further-reading links by parsing the topic id out of the
   // CTA href (e.g. "/mandelbrot/explorer" → "mandelbrot"). Explicit
   // furtherReading prop still wins when provided.
   const inferredTopicId = ctaHref.split("/").filter(Boolean)[0] as TopicId | undefined;
   const links = furtherReading ?? (inferredTopicId && TOPIC_LINKS[inferredTopicId]) ?? [];
-  const applications = inferredTopicId
-    ? (TOPIC_APPLICATIONS[locale]?.[inferredTopicId] ?? TOPIC_APPLICATIONS.en[inferredTopicId])
-    : undefined;
+  const applications = inferredTopicId ? allApplications[inferredTopicId] : undefined;
   // Auto-detect a sound sub-route from topics.ts and offer it as a third
   // CTA, so visitors don't miss it when they land on the story page.
   const topicEntry = TOPICS.find((t) => t.id === inferredTopicId);

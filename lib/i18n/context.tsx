@@ -2,33 +2,22 @@
 
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { DEFAULT_LOCALE, LOCALES, type Locale } from "./types";
+import { LOCALES, type Locale } from "./types";
 import { localePath, splitLocale } from "./paths";
 import { MESSAGES, type Dict } from "./messages";
-import { ATLAS, type AtlasDict } from "./atlas";
-import { STORIES, type StoriesDict } from "./stories";
+import type { Dictionary } from "./dictionary";
 import { UI, type UiDict } from "./ui";
 
-interface I18nCtx {
+interface I18nCtx extends Dictionary {
   locale: Locale;
   setLocale: (l: Locale) => void;
   /** Public URL for an internal path in the active locale. */
   href: (path: string) => string;
   t: Dict;
-  a: AtlasDict;
-  s: StoriesDict;
   u: UiDict;
 }
 
-const Ctx = createContext<I18nCtx>({
-  locale: DEFAULT_LOCALE,
-  setLocale: () => {},
-  href: (path) => path,
-  t: MESSAGES[DEFAULT_LOCALE],
-  a: ATLAS[DEFAULT_LOCALE],
-  s: STORIES[DEFAULT_LOCALE],
-  u: UI[DEFAULT_LOCALE],
-});
+const Ctx = createContext<I18nCtx | null>(null);
 
 // The locale comes from the URL segment (/de/...) and is passed in by the
 // root layout, so the server renders every page in its own language. The
@@ -36,10 +25,12 @@ const Ctx = createContext<I18nCtx>({
 // language to a reader and to a crawler, otherwise search engines index the
 // wrong text under it.
 export function I18nProvider({
-  locale = DEFAULT_LOCALE,
+  locale,
+  dictionary,
   children,
 }: {
-  locale?: Locale;
+  locale: Locale;
+  dictionary: Dictionary;
   children: React.ReactNode;
 }) {
   const router = useRouter();
@@ -65,12 +56,11 @@ export function I18nProvider({
       locale,
       setLocale,
       href,
+      ...dictionary,
       t: MESSAGES[locale],
-      a: ATLAS[locale],
-      s: STORIES[locale],
       u: UI[locale],
     }),
-    [locale, setLocale, href],
+    [locale, dictionary, setLocale, href],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
@@ -81,8 +71,10 @@ export function useBarePathname(): string {
   return splitLocale(usePathname()).path;
 }
 
-export function useI18n() {
-  return useContext(Ctx);
+export function useI18n(): I18nCtx {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error("useI18n needs a LocaleProvider above it");
+  return ctx;
 }
 
 export { LOCALES };
