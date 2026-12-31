@@ -20,7 +20,9 @@ vi.mock("next/navigation", () => ({
   usePathname: () => currentPath,
 }));
 
-import { I18nProvider, useI18n } from "@/lib/i18n/context";
+import EnProvider from "@/lib/i18n/providers/en";
+import DeProvider from "@/lib/i18n/providers/de";
+import { useI18n } from "@/lib/i18n/context";
 import { localePath, splitLocale, isLocale } from "@/lib/i18n/paths";
 import { LOCALES } from "@/lib/i18n/types";
 import { languageAlternates, topicMetadata, topicSubpageMetadata } from "@/lib/og/metadata";
@@ -82,19 +84,19 @@ describe("I18nProvider", () => {
       /* storage may be unavailable */
     }
     const { container } = render(
-      <I18nProvider locale="de">
+      <DeProvider>
         <Probe />
-      </I18nProvider>,
+      </DeProvider>,
     );
     expect(container.textContent).toBe("de");
     expect(api?.href("/lorenz")).toBe("/de/lorenz");
   });
 
-  it("defaults to English", () => {
+  it("serves English on the bare path", () => {
     const { container } = render(
-      <I18nProvider>
+      <EnProvider>
         <Probe />
-      </I18nProvider>,
+      </EnProvider>,
     );
     expect(container.textContent).toBe("en");
     expect(api?.href("/lorenz")).toBe("/lorenz");
@@ -104,9 +106,9 @@ describe("I18nProvider", () => {
     currentPath = "/de/lorenz/explorer";
     window.history.replaceState({}, "", "/de/lorenz/explorer?x=1#how-it-works");
     render(
-      <I18nProvider locale="de">
+      <DeProvider>
         <Probe />
-      </I18nProvider>,
+      </DeProvider>,
     );
     act(() => api?.setLocale("fr"));
     expect(pushMock).toHaveBeenCalledWith("/fr/lorenz/explorer?x=1#how-it-works", {

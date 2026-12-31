@@ -179,24 +179,24 @@ export function CosmosScene() {
         {/* 1. Hero. The top padding on phones keeps the h1 pill clear of the
             fixed search/list HUD, which overlays the top of the viewport. */}
         <section className="relative flex min-h-[100vh] flex-col items-center justify-center px-6 pb-10 pt-36 text-center md:py-0">
-          <Reveal>
+          <Reveal eager>
             {/* The descriptive line is the h1: it names what the site is, while
                 the display line below is a slogan without any search term. */}
             <h1 className="tag-pill justify-center text-balance">{a.landing.pretitle}</h1>
           </Reveal>
-          <Reveal delay={140}>
+          <Reveal eager delay={140}>
             <p className="math-italic mt-6 text-5xl leading-[0.95] tracking-tight md:text-8xl">
               {a.landing.title1}
               <span className="text-ink-300">,</span>{" "}
               <span className="shimmer-text">{a.landing.title2}</span>
             </p>
           </Reveal>
-          <Reveal delay={260}>
+          <Reveal eager delay={260}>
             <p className="math-italic mx-auto mt-6 max-w-2xl text-lg leading-snug text-ink-200 md:text-2xl">
               {a.landing.subtitle}
             </p>
           </Reveal>
-          <Reveal delay={400}>
+          <Reveal eager delay={400}>
             <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-ink-100 md:text-lg">
               {a.landing.hook}
             </p>
@@ -206,7 +206,7 @@ export function CosmosScene() {
               bevor man angefangen hat"). Jumps past the prose straight
               to the first constellation so the visitor's first scroll
               is the cosmos itself. */}
-          <Reveal delay={540}>
+          <Reveal eager delay={540}>
             <div className="mt-10 flex flex-col items-center gap-4">
               <button
                 type="button"

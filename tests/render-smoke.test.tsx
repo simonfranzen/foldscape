@@ -79,13 +79,14 @@ beforeAll(() => {
   }
 });
 
-import { I18nProvider } from "@/lib/i18n/context";
+import EnProvider from "@/lib/i18n/providers/en";
+import DeProvider from "@/lib/i18n/providers/de";
 import Landing from "@/app/[locale]/page";
 import BanachStory from "@/app/[locale]/banach/page";
 import { TopicConstellation } from "@/components/TopicConstellation";
 
 function withProviders(node: React.ReactNode) {
-  return <I18nProvider>{node}</I18nProvider>;
+  return <EnProvider>{node}</EnProvider>;
 }
 
 describe("render smoke", () => {
@@ -103,9 +104,9 @@ describe("render smoke", () => {
 
   it("banach story page mounts in DE", () => {
     const { container } = render(
-      <I18nProvider locale="de">
+      <DeProvider>
         <BanachStory />
-      </I18nProvider>,
+      </DeProvider>,
     );
     expect(container.textContent ?? "").not.toBe("");
     cleanup();

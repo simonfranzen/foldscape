@@ -11,14 +11,23 @@ interface Props {
   delay?: number; // ms
   className?: string;
   threshold?: number; // 0..1
+  // Readable from the first paint: rises by CSS alone and never waits for
+  // JavaScript. For the lines a visitor should see first.
+  eager?: boolean;
 }
 
-export function Reveal({ children, delay = 0, className = "", threshold = 0.15 }: Props) {
+export function Reveal({
+  children,
+  delay = 0,
+  className = "",
+  threshold = 0.15,
+  eager = false,
+}: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || eager) return;
     // Honor reduced motion
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       el.setAttribute("data-revealed", "true");
@@ -49,12 +58,12 @@ export function Reveal({ children, delay = 0, className = "", threshold = 0.15 }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold]);
+  }, [threshold, eager]);
 
   return (
     <div
       ref={ref}
-      className={`reveal ${className}`}
+      className={`${eager ? "reveal-eager" : "reveal"} ${className}`}
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
     >
       {children}
