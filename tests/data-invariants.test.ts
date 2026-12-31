@@ -17,6 +17,8 @@ import { MESSAGES } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
 import { TOPIC_SEO } from "@/lib/seo/descriptions";
+import { LOCALISED_DESCRIPTIONS } from "@/lib/seo/descriptions.localised";
+import { EN_PLACEHOLDERS } from "@/lib/i18n/placeholders";
 import { ROOM_TITLES } from "@/lib/seo/roomTitles";
 import { TOPIC_SUBROUTES } from "@/lib/seo/routes";
 import { serializeJsonLd, topicJsonLd } from "@/lib/seo/jsonld";
@@ -196,6 +198,25 @@ describe("search metadata", () => {
       }
     });
   }
+
+  it("translated descriptions are complete sentences of snippet length", () => {
+    for (const [locale, map] of Object.entries(LOCALISED_DESCRIPTIONS)) {
+      const bad = Object.entries(map).filter(
+        ([, d]) => d.length < 125 || d.length > 160 || !/[.?!]$/.test(d),
+      );
+      expect(bad, locale).toEqual([]);
+      expect(new Set(Object.values(map)).size, locale).toBe(Object.keys(map).length);
+    }
+  });
+
+  it("no translated atlas card still shows the English placeholder", () => {
+    const english = LOCALES.filter((l) => l !== "en").flatMap((l) =>
+      Object.entries(EN_PLACEHOLDERS)
+        .filter(([id, en]) => ATLAS[l].topics[id as TopicId].body === en.body)
+        .map(([id]) => `${l}/${id}`),
+    );
+    expect(english).toEqual([]);
+  });
 
   it("every room has its own search title that fits a result line", () => {
     const rooms = TOPIC_IDS.flatMap((id) => (TOPIC_SUBROUTES[id] ?? []).map((s) => `${id}/${s}`));

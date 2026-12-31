@@ -10,6 +10,7 @@ import { localePath } from "@/lib/i18n/paths";
 import { ATLAS } from "@/lib/i18n/atlas";
 import type { ExplorerGuide } from "@/lib/explorer-guides/types";
 import { TOPIC_SEO } from "@/lib/seo/descriptions";
+import { LOCALISED_DESCRIPTIONS } from "@/lib/seo/descriptions.localised";
 import { roomTitle } from "@/lib/seo/roomTitles";
 
 export const SITE_URL = "https://foldscape.zauberware.com";
@@ -121,14 +122,6 @@ export function pageMetadata(
   };
 }
 
-// Cut at a word boundary so a description never ends mid-word.
-function clip(text: string, max = 158): string {
-  const t = text.replace(/\s+/g, " ").trim();
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
-}
-
 // Search-facing title and description for a story page. The title falls back
 // to the atlas card title; the description falls back to the tagline only
 // if a topic was added without an entry in TOPIC_SEO.
@@ -136,14 +129,11 @@ export function topicSeoCopy(
   id: TopicId,
   locale: Locale = DEFAULT_LOCALE,
 ): { title: string; description: string } {
-  // The hand-written search copy exists in English only; other locales use
-  // their translated atlas card (title, then tagline and body as description).
   if (locale !== DEFAULT_LOCALE) {
-    const card = ATLAS[locale].topics[id];
-    if (card?.title) {
-      const lead = /[.!?…]$/.test(card.tagline) ? card.tagline : `${card.tagline}.`;
-      return { title: card.title, description: clip(`${lead} ${card.body}`) };
-    }
+    return {
+      title: ATLAS[locale].topics[id].title,
+      description: LOCALISED_DESCRIPTIONS[locale][id],
+    };
   }
   const { title, tagline } = getTopicCopy(id);
   const seo = TOPIC_SEO[id];

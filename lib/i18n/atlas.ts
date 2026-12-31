@@ -521,6 +521,56 @@ const es: AtlasDict = {
   },
   topics: {
     ...EN_PLACEHOLDERS,
+    boids: {
+      title: "Boids: bandadas a partir de tres reglas",
+      tagline: "Separación, alineación, cohesión. Y sale volando una bandada.",
+      body: "En 1986 Craig Reynolds dio a cada pájaro simulado tres instintos locales: alejarse de los vecinos demasiado cercanos (separación), girar hacia el rumbo medio de los compañeros próximos (alineación) y dirigirse a su posición media (cohesión). Sin líder, sin plan, sin visión global. De esos tres pequeños impulsos emergen bandadas compactas, corrientes que se dividen y reencuentros en remolino: la misma coreografía de los estorninos, los bancos de peces y las nubes de langostas reales.",
+    },
+    dla: {
+      title: "Agregación limitada por difusión",
+      tagline: "Paseos aleatorios que se quedan pegados y hacen crecer corales",
+      body: "Planta un único píxel semilla. Suelta partículas de una en una, cada una en un paseo aleatorio; en cuanto una partícula errante toca el cúmulo, se congela allí. Repítelo diez mil veces y de la semilla crece una estructura ramificada y dendrítica: la misma forma fractal que toma el cobre en la galvanoplastia, el liquen en un muro o el rayo sobre la piel. Witten y Sander mostraron en 1981 que el resultado tiene dimensión fractal ≈ 1,71 en dos dimensiones, sea cual sea la semilla.",
+    },
+    langton: {
+      title: "La hormiga de Langton",
+      tagline: "Dos reglas, diez mil pasos, una autopista",
+      body: "Una hormiga está en una casilla blanca de una cuadrícula infinita. Regla: en blanco, cambia el color, gira a la derecha y avanza. En negro, cambia el color, gira a la izquierda y avanza. Durante unos diez mil pasos el rastro parece caos. Entonces, sin previo aviso, la hormiga empieza a trazar un patrón perfectamente periódico de 104 pasos que se aleja hacia el infinito. Nadie ha demostrado que la autopista aparezca siempre, solo que hasta ahora siempre lo ha hecho. Dos reglas, un milagro emergente sin resolver.",
+    },
+    pascalmod: {
+      title: "El triángulo de Pascal (mod n)",
+      tagline: "Colorea por divisibilidad, y sale un fractal",
+      body: "Escribe el triángulo de Pascal. Ahora colorea cada entrada según su resto módulo un primo p. Para p = 2 (impares en negro, pares en blanco) el resultado es el triángulo de Sierpiński: exacto, infinito, generado contando. Para p = 3, 5, 7 obtienes cada vez otra figura autosemejante. El teorema que hay detrás (Kummer, 1852) dice que C(n, k) es divisible por p exactamente cuando la suma k + (n − k) en base p tiene al menos un acarreo, así que el fractal es, en secreto, un retrato de cuándo hay acarreos.",
+    },
+    sternbrocot: {
+      title: "El árbol de Stern-Brocot",
+      tagline: "Cada fracción, una sola vez, sumando mal",
+      body: "Empieza con 0/1 y 1/0. Cuando dos fracciones estén una al lado de la otra, inserta entre ellas la mediante (a + c)/(b + d). Sigue para siempre. En el árbol infinito que crece, cada fracción irreducible p/q con p, q > 0 cae en un único nodo (no falta ninguna, no se repite ninguna) y el camino izquierda-derecha hasta una fracción codifica su desarrollo en fracción continua. El mismo árbol da las mejores aproximaciones racionales a los irracionales: el camino hacia π y φ pasa por él.",
+    },
+    ulam: {
+      title: "La espiral de Ulam",
+      tagline: "Primos que se alinean en diagonales misteriosas",
+      body: "Stanisław Ulam, aburrido en una conferencia de 1963, garabateó los enteros en una espiral cuadrada y rodeó los primos. Los primos no se dispersaron: se apiñaron en diagonales visibles. Muchas de ellas corresponden a polinomios cuadráticos ricos en primos, como n² − n + 41 de Euler, que es primo para todo n de 0 a 40. Por qué los primos prefieren unas formas cuadráticas a otras pertenece a la zona sin resolver más profunda de la teoría de números. Ulam lo vio en una servilleta.",
+    },
+    aizawa: {
+      title: "El atractor de Aizawa",
+      tagline: "El primo más raro y extraño de Lorenz",
+      body: "Como Lorenz, Aizawa son tres ecuaciones diferenciales acopladas que arrastran un punto por el espacio 3D. A diferencia de la mariposa de Lorenz, aquí la trayectoria se pliega en un toro anudado, con forma de cesta y una espiga vertical en el centro, una figura tan característica que es uno de los atractores extraños más retratados de la teoría del caos. Pequeños cambios en los parámetros transforman toda la geometría: un solo dial convierte la cesta en flor, luego en jarrón, luego en caos.",
+    },
+    cardioid: {
+      title: "La cardioide del café",
+      tagline: "La curva de luz en tu taza es el corazón de Mandelbrot",
+      body: "Coloca una pequeña fuente de luz puntual (un LED) en el borde de una taza de café cilíndrica. Los reflejos en la pared interior no vuelven a un punto: envuelven una curva luminosa en forma de corazón sobre la superficie del café. Esa curva es una cardioide: r = 2a(1 − cos θ) en coordenadas polares. La misma ecuación describe el bulbo principal del conjunto de Mandelbrot. Cada mañana, en cada cafetería, la forma más famosa de la dinámica se dibuja con luz.",
+    },
+    galton: {
+      title: "El tablero de Galton",
+      tagline: "Bolas que rebotan dibujan siempre la misma campana",
+      body: "El quincunce de Francis Galton es un triángulo de clavos. Suelta una canica arriba: en cada clavo se desvía a izquierda o derecha a cara o cruz, hasta que la gravedad la deja en una de las casillas del fondo. Suelta diez mil canicas y las casillas se llenan, siempre, con la forma de la distribución normal. La campana no es casualidad: es el teorema central del límite hecho tangible. La suma de muchos pequeños empujones aleatorios independientes converge a una gaussiana, sea cual sea el aspecto de cada empujón.",
+    },
+    magpendulum: {
+      title: "El péndulo magnético",
+      tagline: "Colorea por ganador y encuentra un fractal",
+      body: "Cuelga un péndulo de hierro sobre tres imanes en triángulo. El movimiento es determinista (las leyes de Newton más la atracción magnética más un poco de fricción) y aun así la pregunta «¿sobre qué imán acaba?» no tiene una respuesta suave. Colorea cada posición inicial según su ganador final y descubres un fractal de cuencas de atracción: regiones rojas, verdes y azules entrelazadas a toda escala, con cada punto de la frontera tocando los tres imanes a la vez. Determinismo sin predictibilidad.",
+    },
     sat: {
       title: "Satisfacibilidad booleana (SAT)",
       tagline: "El problema al que se reduce todo problema difícil",
@@ -756,6 +806,56 @@ const fr: AtlasDict = {
   },
   topics: {
     ...EN_PLACEHOLDERS,
+    boids: {
+      title: "Boids : une nuée née de trois règles",
+      tagline: "Séparation, alignement, cohésion. Et une nuée s'envole.",
+      body: "En 1986, Craig Reynolds a donné à chaque oiseau simulé trois instincts locaux : s'écarter des voisins trop proches (séparation), s'orienter selon le cap moyen des congénères voisins (alignement) et se diriger vers leur position moyenne (cohésion). Pas de chef, pas de plan, pas de vue d'ensemble. De ces trois petites pulsions émergent des nuées serrées, des flots qui se séparent, des retrouvailles tourbillonnantes : la même chorégraphie que les vrais étourneaux, les bancs de poissons et les essaims de criquets.",
+    },
+    dla: {
+      title: "Agrégation limitée par diffusion",
+      tagline: "Des marches aléatoires qui se figent et font pousser des coraux",
+      body: "Plante un seul pixel germe. Lâche des particules une par une, chacune en marche aléatoire ; dès qu'une particule errante touche l'amas, elle s'y fige. Recommence dix mille fois et une structure ramifiée, dendritique, pousse à partir du germe : la même forme fractale que prend le cuivre en galvanoplastie, le lichen sur un mur ou la foudre sur la peau. Witten et Sander ont montré en 1981 que le résultat a une dimension fractale ≈ 1,71 en deux dimensions, quel que soit le germe.",
+    },
+    langton: {
+      title: "La fourmi de Langton",
+      tagline: "Deux règles, dix mille pas, une autoroute",
+      body: "Une fourmi se tient sur une case blanche d'une grille infinie. Règle : sur blanc, change la couleur, tourne à droite, avance. Sur noir, change la couleur, tourne à gauche, avance. Pendant environ dix mille pas, la trace ressemble au chaos. Puis, sans prévenir, la fourmi se met à dessiner un motif parfaitement périodique de 104 pas qui file vers l'infini. Personne n'a prouvé que l'autoroute apparaît toujours, seulement qu'elle l'a toujours fait jusqu'ici. Deux règles, un miracle émergent non résolu.",
+    },
+    pascalmod: {
+      title: "Le triangle de Pascal (mod n)",
+      tagline: "Colore selon la divisibilité, et une fractale apparaît",
+      body: "Écris le triangle de Pascal. Colore ensuite chaque entrée selon son reste modulo un nombre premier p. Pour p = 2 (impairs en noir, pairs en blanc), le résultat est le triangle de Sierpiński : exact, infini, engendré en comptant. Pour p = 3, 5, 7, tu obtiens chaque fois une autre figure autosimilaire. Le théorème sous-jacent (Kummer, 1852) dit que C(n, k) est divisible par p exactement quand l'addition k + (n − k) en base p comporte au moins une retenue : la fractale est donc, en secret, une image des retenues.",
+    },
+    sternbrocot: {
+      title: "L'arbre de Stern-Brocot",
+      tagline: "Chaque fraction, une seule fois, en additionnant mal",
+      body: "Pars de 0/1 et 1/0. Dès que deux fractions sont côte à côte, insère entre elles la médiante (a + c)/(b + d). Continue sans fin. Dans l'arbre infini qui pousse, chaque fraction irréductible p/q avec p, q > 0 occupe un seul nœud (aucune ne manque, aucune ne se répète) et le chemin gauche-droite vers une fraction code son développement en fraction continue. Le même arbre donne les meilleures approximations rationnelles des irrationnels : la route vers π et φ passe par lui.",
+    },
+    ulam: {
+      title: "La spirale d'Ulam",
+      tagline: "Des nombres premiers alignés sur de mystérieuses diagonales",
+      body: "Stanisław Ulam, qui s'ennuyait à une conférence en 1963, a griffonné les entiers en spirale carrée et entouré les nombres premiers. Ils ne se sont pas dispersés : ils se sont serrés le long de diagonales visibles. Beaucoup d'entre elles correspondent à des polynômes quadratiques riches en nombres premiers, comme n² − n + 41 d'Euler, premier pour tout n de 0 à 40. Pourquoi les nombres premiers préfèrent certaines formes quadratiques relève de la zone non résolue la plus profonde de la théorie des nombres. Ulam l'a vu sur une serviette.",
+    },
+    aizawa: {
+      title: "L'attracteur d'Aizawa",
+      tagline: "Le cousin plus étrange et plus bizarre de Lorenz",
+      body: "Comme Lorenz, Aizawa est fait de trois équations différentielles couplées qui entraînent un point dans l'espace 3D. Contrairement au papillon de Lorenz, la trajectoire se replie ici en un tore noué en forme de panier, avec une pointe verticale au centre, une forme si reconnaissable que c'est l'un des attracteurs étranges les plus représentés de la théorie du chaos. De minuscules changements de paramètres remodèlent toute la géométrie : une seule molette change le panier en fleur, puis en vase, puis en chaos.",
+    },
+    cardioid: {
+      title: "La cardioïde du café",
+      tagline: "La courbe de lumière dans ta tasse est le cœur de Mandelbrot",
+      body: "Place une petite source de lumière ponctuelle (une LED) au bord d'une tasse à café cylindrique. Les reflets sur la paroi intérieure ne reviennent pas en un point : ils enveloppent une courbe lumineuse en forme de cœur à la surface du café. Cette courbe est une cardioïde : r = 2a(1 − cos θ) en coordonnées polaires. La même équation décrit le bulbe principal de l'ensemble de Mandelbrot. Chaque matin, dans chaque café, la forme la plus célèbre de la dynamique se dessine en lumière.",
+    },
+    galton: {
+      title: "La planche de Galton",
+      tagline: "Des billes qui rebondissent dessinent toujours la même cloche",
+      body: "Le quinconce de Francis Galton est un triangle de clous. Lâche une bille au sommet : à chaque clou, elle part à gauche ou à droite à pile ou face, jusqu'à ce que la gravité la dépose dans un des casiers du bas. Lâche dix mille billes et les casiers se remplissent, toujours, selon la forme de la loi normale. La cloche n'est pas un hasard : c'est le théorème central limite rendu tangible. La somme de nombreuses petites secousses aléatoires indépendantes converge vers une gaussienne, quelle que soit l'allure de chacune.",
+    },
+    magpendulum: {
+      title: "Le pendule magnétique",
+      tagline: "Colore selon le vainqueur et découvre une fractale",
+      body: "Suspends un pendule de fer au-dessus de trois aimants en triangle. Le mouvement est déterministe (les lois de Newton, l'attraction magnétique et un peu de frottement) et pourtant la question « au-dessus de quel aimant finit-il ? » n'a pas de réponse lisse. Colore chaque position de départ selon son vainqueur et tu révèles une fractale de bassins d'attraction : des régions rouges, vertes et bleues imbriquées à toutes les échelles, chaque point de la frontière touchant les trois aimants à la fois. Le déterminisme sans la prévisibilité.",
+    },
     sat: {
       title: "Satisfaisabilité booléenne (SAT)",
       tagline: "Le problème auquel se ramène tout problème difficile",
@@ -991,6 +1091,56 @@ const it: AtlasDict = {
   },
   topics: {
     ...EN_PLACEHOLDERS,
+    boids: {
+      title: "Boids: uno stormo da tre regole",
+      tagline: "Separazione, allineamento, coesione. E uno stormo prende il volo.",
+      body: "Nel 1986 Craig Reynolds diede a ogni uccello simulato tre istinti locali: allontanarsi dai vicini troppo prossimi (separazione), orientarsi secondo la direzione media dei compagni vicini (allineamento) e dirigersi verso la loro posizione media (coesione). Nessun capo, nessun piano, nessuna visione globale. Da questi tre piccoli impulsi emergono stormi compatti, flussi che si dividono e ricongiungimenti vorticosi: la stessa coreografia dei veri storni, dei banchi di pesci e degli sciami di locuste.",
+    },
+    dla: {
+      title: "Aggregazione limitata dalla diffusione",
+      tagline: "Cammini casuali che si bloccano e fanno crescere coralli",
+      body: "Pianta un solo pixel come seme. Libera le particelle una alla volta, ciascuna in un cammino casuale; appena una particella vagante tocca l'ammasso, si congela lì. Ripeti diecimila volte e dal seme cresce una struttura ramificata, dendritica: la stessa forma frattale che prende il rame nella galvanostegia, il lichene su un muro o il fulmine sulla pelle. Witten e Sander mostrarono nel 1981 che il risultato ha dimensione frattale ≈ 1,71 in due dimensioni, qualunque sia il seme.",
+    },
+    langton: {
+      title: "La formica di Langton",
+      tagline: "Due regole, diecimila passi, un'autostrada",
+      body: "Una formica sta su una casella bianca di una griglia infinita. Regola: sul bianco, inverti il colore, gira a destra, avanza. Sul nero, inverti il colore, gira a sinistra, avanza. Per circa diecimila passi la traccia sembra caos. Poi, senza preavviso, la formica comincia a tracciare un motivo perfettamente periodico di 104 passi che si allontana verso l'infinito. Nessuno ha dimostrato che l'autostrada appaia sempre, solo che finora è sempre apparsa. Due regole, un miracolo emergente irrisolto.",
+    },
+    pascalmod: {
+      title: "Il triangolo di Pascal (mod n)",
+      tagline: "Colora per divisibilità e ne esce un frattale",
+      body: "Scrivi il triangolo di Pascal. Ora colora ogni voce secondo il suo resto modulo un primo p. Per p = 2 (dispari in nero, pari in bianco) il risultato è il triangolo di Sierpiński: esatto, infinito, generato contando. Per p = 3, 5, 7 ottieni ogni volta un'altra figura autosimile. Il teorema alla base (Kummer, 1852) dice che C(n, k) è divisibile per p esattamente quando la somma k + (n − k) in base p ha almeno un riporto: il frattale è quindi, in segreto, un ritratto dei riporti.",
+    },
+    sternbrocot: {
+      title: "L'albero di Stern-Brocot",
+      tagline: "Ogni frazione, una sola volta, sommando male",
+      body: "Parti da 0/1 e 1/0. Ogni volta che due frazioni sono vicine, inserisci tra loro la mediante (a + c)/(b + d). Continua per sempre. Nell'albero infinito che cresce, ogni frazione ridotta p/q con p, q > 0 occupa un solo nodo (nessuna manca, nessuna si ripete) e il percorso sinistra-destra verso una frazione codifica il suo sviluppo in frazione continua. Lo stesso albero dà le migliori approssimazioni razionali degli irrazionali: la strada verso π e φ passa di qui.",
+    },
+    ulam: {
+      title: "La spirale di Ulam",
+      tagline: "Numeri primi che si allineano su diagonali misteriose",
+      body: "Stanisław Ulam, annoiato a una conferenza nel 1963, scarabocchiò gli interi in una spirale quadrata e cerchiò i primi. I primi non si sparpagliarono: si addensarono lungo diagonali visibili. Molte corrispondono a polinomi quadratici ricchi di primi, come n² − n + 41 di Eulero, primo per ogni n da 0 a 40. Perché i primi preferiscano certe forme quadratiche ad altre appartiene alla zona irrisolta più profonda della teoria dei numeri. Ulam lo vide su un tovagliolo.",
+    },
+    aizawa: {
+      title: "L'attrattore di Aizawa",
+      tagline: "Il cugino più strano e bizzarro di Lorenz",
+      body: "Come Lorenz, Aizawa è fatto di tre equazioni differenziali accoppiate che trascinano un punto nello spazio 3D. A differenza della farfalla di Lorenz, qui la traiettoria si ripiega in un toro annodato a forma di cesto, con una punta verticale al centro, una figura così caratteristica da essere uno degli attrattori strani più ritratti della teoria del caos. Minimi cambiamenti nei parametri rimodellano tutta la geometria: una sola manopola trasforma il cesto in un fiore, poi in un vaso, poi in caos.",
+    },
+    cardioid: {
+      title: "La cardioide del caffè",
+      tagline: "La curva di luce nella tua tazza è il cuore di Mandelbrot",
+      body: "Metti una piccola sorgente di luce puntiforme (un LED) sul bordo di una tazza da caffè cilindrica. I riflessi sulla parete interna non tornano in un punto: avvolgono una curva luminosa a forma di cuore sulla superficie del caffè. Quella curva è una cardioide: r = 2a(1 − cos θ) in coordinate polari. La stessa equazione descrive il bulbo principale dell'insieme di Mandelbrot. Ogni mattina, in ogni bar, la forma più famosa della dinamica viene disegnata con la luce.",
+    },
+    galton: {
+      title: "La macchina di Galton",
+      tagline: "Palline che rimbalzano disegnano sempre la stessa campana",
+      body: "Il quinconce di Francis Galton è un triangolo di chiodi. Lascia cadere una pallina dall'alto: a ogni chiodo devia a sinistra o a destra a testa o croce, finché la gravità la deposita in una delle vaschette sul fondo. Lascia cadere diecimila palline e le vaschette si riempiono, sempre, nella forma della distribuzione normale. La campana non è un caso: è il teorema del limite centrale reso tangibile. La somma di tante piccole spinte casuali indipendenti converge a una gaussiana, qualunque sia l'aspetto delle singole spinte.",
+    },
+    magpendulum: {
+      title: "Il pendolo magnetico",
+      tagline: "Colora per vincitore e trova un frattale",
+      body: "Appendi un pendolo di ferro sopra tre magneti disposti a triangolo. Il moto è deterministico (le leggi di Newton più l'attrazione magnetica più un po' d'attrito) eppure la domanda «su quale magnete finisce?» non ha una risposta liscia. Colora ogni posizione di partenza secondo il vincitore finale e scopri un frattale di bacini di attrazione: regioni rosse, verdi e blu intrecciate a ogni scala, con ogni punto di confine che tocca tutti e tre i magneti insieme. Determinismo senza prevedibilità.",
+    },
     sat: {
       title: "Soddisfacibilità booleana (SAT)",
       tagline: "Il problema a cui si riduce ogni problema difficile",
@@ -1226,6 +1376,56 @@ const pt: AtlasDict = {
   },
   topics: {
     ...EN_PLACEHOLDERS,
+    boids: {
+      title: "Boids: um bando a partir de três regras",
+      tagline: "Separação, alinhamento, coesão. E um bando levanta voo.",
+      body: "Em 1986, Craig Reynolds deu a cada pássaro simulado três instintos locais: afastar-se dos vizinhos demasiado próximos (separação), virar para o rumo médio dos companheiros próximos (alinhamento) e dirigir-se à sua posição média (coesão). Sem líder, sem plano, sem visão global. Desses três pequenos impulsos emergem bandos compactos, correntes que se dividem e reencontros em turbilhão: a mesma coreografia dos estorninhos, dos cardumes e das nuvens de gafanhotos reais.",
+    },
+    dla: {
+      title: "Agregação limitada por difusão",
+      tagline: "Passeios aleatórios que ficam presos e fazem crescer corais",
+      body: "Planta um único píxel como semente. Larga partículas uma a uma, cada uma num passeio aleatório; no instante em que uma partícula errante toca no aglomerado, congela ali. Repete dez mil vezes e da semente cresce uma estrutura ramificada, dendrítica: a mesma forma fractal que o cobre toma na galvanoplastia, o líquen num muro ou o relâmpago na pele. Witten e Sander mostraram em 1981 que o resultado tem dimensão fractal ≈ 1,71 em duas dimensões, seja qual for a semente.",
+    },
+    langton: {
+      title: "A formiga de Langton",
+      tagline: "Duas regras, dez mil passos, uma autoestrada",
+      body: "Uma formiga está numa casa branca de uma grelha infinita. Regra: no branco, inverte a cor, vira à direita, avança. No preto, inverte a cor, vira à esquerda, avança. Durante cerca de dez mil passos o rasto parece caos. Depois, sem aviso, a formiga começa a desenhar um padrão perfeitamente periódico de 104 passos que se afasta para o infinito. Ninguém provou que a autoestrada aparece sempre, apenas que até agora sempre apareceu. Duas regras, um milagre emergente por resolver.",
+    },
+    pascalmod: {
+      title: "O triângulo de Pascal (mod n)",
+      tagline: "Colore por divisibilidade e surge um fractal",
+      body: "Escreve o triângulo de Pascal. Agora colore cada entrada pelo seu resto módulo um primo p. Para p = 2 (ímpares a preto, pares a branco) o resultado é o triângulo de Sierpiński: exato, infinito, gerado a contar. Para p = 3, 5, 7 obténs de cada vez outra figura autossemelhante. O teorema por trás (Kummer, 1852) diz que C(n, k) é divisível por p exatamente quando a soma k + (n − k) em base p tem pelo menos um transporte: o fractal é, em segredo, um retrato dos transportes.",
+    },
+    sternbrocot: {
+      title: "A árvore de Stern-Brocot",
+      tagline: "Cada fração, uma só vez, somando mal",
+      body: "Começa com 0/1 e 1/0. Sempre que duas frações estejam lado a lado, insere entre elas a mediante (a + c)/(b + d). Continua para sempre. Na árvore infinita que cresce, cada fração irredutível p/q com p, q > 0 ocupa um único nó (nenhuma falta, nenhuma se repete) e o caminho esquerda-direita até uma fração codifica o seu desenvolvimento em fração contínua. A mesma árvore dá as melhores aproximações racionais dos irracionais: o caminho para π e φ passa por ela.",
+    },
+    ulam: {
+      title: "A espiral de Ulam",
+      tagline: "Primos que se alinham em diagonais misteriosas",
+      body: "Stanisław Ulam, entediado numa conferência em 1963, rabiscou os inteiros numa espiral quadrada e circundou os primos. Os primos não se dispersaram: apinharam-se em diagonais visíveis. Muitas correspondem a polinómios quadráticos ricos em primos, como n² − n + 41 de Euler, primo para todo o n de 0 a 40. Porque é que os primos preferem certas formas quadráticas a outras pertence à zona por resolver mais profunda da teoria dos números. Ulam viu-o num guardanapo.",
+    },
+    aizawa: {
+      title: "O atrator de Aizawa",
+      tagline: "O primo mais estranho e bizarro de Lorenz",
+      body: "Tal como Lorenz, Aizawa são três equações diferenciais acopladas que arrastam um ponto pelo espaço 3D. Ao contrário da borboleta de Lorenz, aqui a trajetória dobra-se num toro com nós, em forma de cesto e com uma espiga vertical no centro, uma figura tão característica que é um dos atratores estranhos mais retratados da teoria do caos. Pequenas mudanças nos parâmetros remodelam toda a geometria: um único botão transforma o cesto em flor, depois em vaso, depois em caos.",
+    },
+    cardioid: {
+      title: "A cardioide do café",
+      tagline: "A curva de luz na tua chávena é o coração de Mandelbrot",
+      body: "Põe uma pequena fonte de luz pontual (um LED) na borda de uma chávena de café cilíndrica. Os reflexos na parede interior não voltam a um ponto: envolvem uma curva luminosa em forma de coração na superfície do café. Essa curva é uma cardioide: r = 2a(1 − cos θ) em coordenadas polares. A mesma equação descreve o bulbo principal do conjunto de Mandelbrot. Todas as manhãs, em todos os cafés, a forma mais famosa da dinâmica é desenhada em luz.",
+    },
+    galton: {
+      title: "A placa de Galton",
+      tagline: "Bolas que ressaltam desenham sempre o mesmo sino",
+      body: "O quincunce de Francis Galton é um triângulo de pinos. Larga um berlinde no topo: em cada pino desvia-se para a esquerda ou para a direita, a cara ou coroa, até a gravidade o deixar numa das casas do fundo. Larga dez mil berlindes e as casas enchem-se, sempre, na forma da distribuição normal. O sino não é coincidência: é o teorema do limite central tornado tangível. A soma de muitos pequenos empurrões aleatórios independentes converge para uma gaussiana, seja qual for o aspeto de cada um.",
+    },
+    magpendulum: {
+      title: "O pêndulo magnético",
+      tagline: "Colore pelo vencedor e encontra um fractal",
+      body: "Pendura um pêndulo de ferro sobre três ímanes em triângulo. O movimento é determinista (as leis de Newton mais a atração magnética mais um pouco de atrito) e, ainda assim, a pergunta «sobre que íman acaba?» não tem uma resposta lisa. Colore cada posição inicial pelo seu vencedor final e descobres um fractal de bacias de atração: regiões vermelhas, verdes e azuis entrelaçadas em todas as escalas, com cada ponto da fronteira a tocar nos três ímanes ao mesmo tempo. Determinismo sem previsibilidade.",
+    },
     sat: {
       title: "Satisfazibilidade booleana (SAT)",
       tagline: "O problema a que todo problema difícil se reduz",
@@ -1461,6 +1661,56 @@ const sv: AtlasDict = {
   },
   topics: {
     ...EN_PLACEHOLDERS,
+    boids: {
+      title: "Boids: en flock ur tre regler",
+      tagline: "Separation, inriktning, sammanhållning. Och en flock lyfter.",
+      body: "År 1986 gav Craig Reynolds varje simulerad fågel tre lokala instinkter: styr bort från grannar som är för nära (separation), sväng mot flockkamraternas genomsnittliga riktning (inriktning) och styr mot deras genomsnittliga position (sammanhållning). Ingen ledare, ingen plan, ingen överblick. Ur dessa tre små drifter växer täta flockar, strömmar som delar sig och virvlande återföreningar: samma koreografi som hos riktiga starar, fiskstim och gräshoppssvärmar.",
+    },
+    dla: {
+      title: "Diffusionsbegränsad aggregation",
+      tagline: "Slumpvandringar som fastnar och odlar koraller",
+      body: "Plantera en enda pixel som frö. Släpp partiklar en i taget, var och en på slumpvandring; i samma ögonblick som en vandrande partikel rör vid klustret fryser den fast. Upprepa tio tusen gånger så växer en förgrenad, dendritisk struktur ut ur fröet: samma fraktalform som koppar får vid elektroplätering, som lavar får på en mur och som blixten lämnar på bar hud. Witten och Sander visade 1981 att resultatet har fraktaldimension ≈ 1,71 i två dimensioner, oavsett frö.",
+    },
+    langton: {
+      title: "Langtons myra",
+      tagline: "Två regler, tio tusen steg, en motorväg",
+      body: "En myra står på en vit ruta i ett oändligt rutnät. Regel: på vitt, byt färg, sväng höger, gå ett steg. På svart, byt färg, sväng vänster, gå ett steg. I ungefär tio tusen steg ser spåret ut som kaos. Sedan, utan förvarning, börjar myran lägga ut ett perfekt periodiskt mönster på 104 steg som driver bort mot oändligheten. Ingen har bevisat att motorvägen alltid dyker upp, bara att den alltid har gjort det hittills. Två regler, ett olöst emergent mirakel.",
+    },
+    pascalmod: {
+      title: "Pascals triangel (mod n)",
+      tagline: "Färga efter delbarhet, och en fraktal faller ut",
+      body: "Skriv upp Pascals triangel. Färga sedan varje tal efter dess rest modulo ett primtal p. För p = 2 (udda svarta, jämna vita) blir resultatet Sierpiński-triangeln: exakt, oändlig, skapad genom att räkna. För p = 3, 5, 7 får du varje gång en ny självlik figur. Satsen bakom (Kummer, 1852) säger att C(n, k) är delbart med p precis när additionen k + (n − k) i bas p har minst en minnessiffra, så fraktalen är i hemlighet en bild av när minnessiffror uppstår.",
+    },
+    sternbrocot: {
+      title: "Stern-Brocot-trädet",
+      tagline: "Varje bråk, en enda gång, byggt genom att addera fel",
+      body: "Börja med 0/1 och 1/0. När två bråk står bredvid varandra skjuter du in medianten (a + c)/(b + d) emellan. Fortsätt i all oändlighet. I det oändliga träd som växer fram hamnar varje förkortat bråk p/q med p, q > 0 i exakt en nod (inget saknas, inget upprepas) och vägen av vänster och höger till ett bråk kodar dess kedjebråksutveckling. Samma träd ger de bästa rationella approximationerna av irrationella tal: vägen till π och φ går genom det.",
+    },
+    ulam: {
+      title: "Ulam-spiralen",
+      tagline: "Primtal som radar upp sig på mystiska diagonaler",
+      body: "Stanisław Ulam, uttråkad under en föreläsning 1963, klottrade heltalen i en kvadratisk spiral och ringade in primtalen. De spreds inte ut: de trängdes längs synliga diagonaler. Många av dem motsvarar andragradspolynom som är rika på primtal, som Eulers n² − n + 41, som ger ett primtal för varje n från 0 till 40. Varför primtal föredrar vissa kvadratiska former framför andra hör till talteorins djupaste olösta område. Ulam såg det på en servett.",
+    },
+    aizawa: {
+      title: "Aizawa-attraktorn",
+      tagline: "Lorenz märkligare och underligare kusin",
+      body: "Precis som Lorenz består Aizawa av tre kopplade differentialekvationer som drar en punkt genom 3D-rymden. Till skillnad från Lorenz fjäril viker sig banan här till en knuten, korgliknande torus med en lodrät spets genom mitten, en form så karakteristisk att den hör till kaosteorins mest avbildade sällsamma attraktorer. Små ändringar av parametrarna formar om hela geometrin: en enda ratt gör korgen till en blomma, sedan till en vas, sedan till kaos.",
+    },
+    cardioid: {
+      title: "Kaffekoppens kardioid",
+      tagline: "Ljuskurvan i din kopp är Mandelbrots hjärta",
+      body: "Sätt en liten punktformad ljuskälla (en lysdiod) på kanten av en cylindrisk kaffekopp. Reflexerna från innerväggen samlas inte i en punkt igen: de omsluter en lysande, hjärtformad kurva på kaffets yta. Kurvan är en kardioid: r = 2a(1 − cos θ) i polära koordinater. Samma ekvation beskriver Mandelbrotmängdens huvudkropp. Varje morgon, på varje kafé, ritas dynamikens mest berömda form i ljus.",
+    },
+    galton: {
+      title: "Galtonbrädet",
+      tagline: "Studsande kulor ritar alltid samma klocka",
+      body: "Francis Galtons quincunx är en triangel av pinnar. Släpp en kula längst upp: vid varje pinne går den åt vänster eller höger som vid en slantsingling, tills tyngdkraften lägger den i ett av facken längst ner. Släpp tio tusen kulor så fylls facken, alltid, till normalfördelningens form. Klockan är ingen slump: den är centrala gränsvärdessatsen i greppbar form. Summan av många små oberoende slumpknuffar går mot en normalfördelning, hur de enskilda knuffarna än ser ut.",
+    },
+    magpendulum: {
+      title: "Den magnetiska pendeln",
+      tagline: "Färga efter vinnare och hitta en fraktal",
+      body: "Häng en järnpendel över tre magneter i en triangel. Rörelsen är deterministisk (Newtons lagar plus magnetisk dragning plus lite friktion) och ändå har frågan ”över vilken magnet hamnar den?” inget slätt svar. Färga varje startläge efter dess slutliga vinnare så framträder en fraktal av attraktionsbassänger: röda, gröna och blå områden som flätas samman i varje skala, där varje gränspunkt rör vid alla tre magneterna på en gång. Determinism utan förutsägbarhet.",
+    },
     sat: {
       title: "Boolesk satisfierbarhet (SAT)",
       tagline: "Problemet som varje svårt problem reduceras till",
@@ -1696,6 +1946,56 @@ const no: AtlasDict = {
   },
   topics: {
     ...EN_PLACEHOLDERS,
+    boids: {
+      title: "Boids: en flokk av tre regler",
+      tagline: "Separasjon, innretting, samhold. Og en flokk tar av.",
+      body: "I 1986 ga Craig Reynolds hver simulerte fugl tre lokale instinkter: Styr unna naboer som er for nær (separasjon), sving mot den gjennomsnittlige retningen til flokkmedlemmene rundt (innretting), og styr mot deres gjennomsnittlige posisjon (samhold). Ingen leder, ingen plan, ingen oversikt. Av disse tre små driftene vokser det fram tette flokker, strømmer som deler seg, og virvlende gjenforeninger: den samme koreografien som hos ekte stær, fiskestimer og gresshoppesvermer.",
+    },
+    dla: {
+      title: "Diffusjonsbegrenset aggregering",
+      tagline: "Tilfeldige vandringer som setter seg fast og dyrker koraller",
+      body: "Plant én enkelt piksel som frø. Slipp partikler én om gangen, hver på en tilfeldig vandring; i det øyeblikket en vandrende partikkel berører klyngen, fryser den fast. Gjenta ti tusen ganger, og en forgrenet, dendrittisk struktur vokser ut av frøet: den samme fraktalformen som kobber får ved elektroplettering, som lav får på en mur, og som lynet etterlater på bar hud. Witten og Sander viste i 1981 at resultatet har fraktaldimensjon ≈ 1,71 i to dimensjoner, uansett frø.",
+    },
+    langton: {
+      title: "Langtons maur",
+      tagline: "To regler, ti tusen skritt, en motorvei",
+      body: "En maur står på en hvit rute i et uendelig rutenett. Regel: På hvitt, bytt farge, sving til høyre, gå ett skritt. På svart, bytt farge, sving til venstre, gå ett skritt. I omtrent ti tusen skritt ser sporet ut som kaos. Så, uten forvarsel, begynner mauren å legge ut et perfekt periodisk mønster på 104 skritt som driver av gårde mot uendeligheten. Ingen har bevist at motorveien alltid dukker opp, bare at den alltid har gjort det hittil. To regler, et uløst emergent mirakel.",
+    },
+    pascalmod: {
+      title: "Pascals trekant (mod n)",
+      tagline: "Fargelegg etter delelighet, og en fraktal faller ut",
+      body: "Skriv opp Pascals trekant. Fargelegg så hvert tall etter resten modulo et primtall p. For p = 2 (oddetall svarte, partall hvite) blir resultatet Sierpiński-trekanten: eksakt, uendelig, skapt ved å telle. For p = 3, 5, 7 får du hver gang en ny selvlik figur. Setningen bak (Kummer, 1852) sier at C(n, k) er delelig med p nøyaktig når addisjonen k + (n − k) i base p har minst én mente, så fraktalen er i hemmelighet et bilde av når menter oppstår.",
+    },
+    sternbrocot: {
+      title: "Stern-Brocot-treet",
+      tagline: "Hver brøk, én eneste gang, bygd ved å addere feil",
+      body: "Start med 0/1 og 1/0. Når to brøker står ved siden av hverandre, setter du inn medianten (a + c)/(b + d) mellom dem. Fortsett i det uendelige. I det uendelige treet som vokser fram, havner hver forkortet brøk p/q med p, q > 0 i nøyaktig én node (ingen mangler, ingen gjentas), og veien av venstre og høyre til en brøk koder kjedebrøkutviklingen dens. Det samme treet gir de beste rasjonale tilnærmingene til irrasjonale tall: Veien til π og φ går gjennom det.",
+    },
+    ulam: {
+      title: "Ulam-spiralen",
+      tagline: "Primtall som stiller seg opp på mystiske diagonaler",
+      body: "Stanisław Ulam kjedet seg på en forelesning i 1963, krotet heltallene i en kvadratisk spiral og ringet inn primtallene. De spredte seg ikke: De trengte seg sammen langs synlige diagonaler. Mange av dem svarer til andregradspolynomer som er rike på primtall, som Eulers n² − n + 41, som er primtall for hver n fra 0 til 40. Hvorfor primtall foretrekker noen kvadratiske former framfor andre, hører til tallteoriens dypeste uløste område. Ulam så det på en serviett.",
+    },
+    aizawa: {
+      title: "Aizawa-attraktoren",
+      tagline: "Lorenz' merkeligere og underligere fetter",
+      body: "I likhet med Lorenz består Aizawa av tre koblede differensialligninger som drar et punkt gjennom 3D-rommet. I motsetning til sommerfuglen til Lorenz folder banen seg her til en knutete, kurvlignende torus med en loddrett spiss gjennom midten, en form så karakteristisk at den er blant kaosteoriens mest avbildede sære attraktorer. Små endringer i parameterne former om hele geometrien: Ett enkelt hjul gjør kurven til en blomst, så til en vase, så til kaos.",
+    },
+    cardioid: {
+      title: "Kaffekoppens kardioide",
+      tagline: "Lyskurven i koppen din er Mandelbrots hjerte",
+      body: "Sett en liten punktformet lyskilde (en lysdiode) på kanten av en sylindrisk kaffekopp. Refleksene fra innerveggen samles ikke i ett punkt igjen: De omslutter en lysende, hjerteformet kurve på overflaten av kaffen. Kurven er en kardioide: r = 2a(1 − cos θ) i polarkoordinater. Den samme ligningen beskriver hovedknoppen i Mandelbrotmengden. Hver morgen, på hver kafé, tegnes dynamikkens mest berømte form i lys.",
+    },
+    galton: {
+      title: "Galton-brettet",
+      tagline: "Sprettende kuler tegner alltid den samme klokken",
+      body: "Francis Galtons quincunx er en trekant av pinner. Slipp en kule på toppen: Ved hver pinne går den til venstre eller høyre som ved et myntkast, til tyngdekraften legger den i en av båsene nederst. Slipp ti tusen kuler, og båsene fylles, alltid, til formen av normalfordelingen. Klokken er ingen tilfeldighet: Den er sentralgrenseteoremet gjort håndgripelig. Summen av mange små uavhengige tilfeldige dytt går mot en normalfordeling, uansett hvordan de enkelte dyttene ser ut.",
+    },
+    magpendulum: {
+      title: "Den magnetiske pendelen",
+      tagline: "Fargelegg etter vinner og finn en fraktal",
+      body: "Heng en jernpendel over tre magneter i en trekant. Bevegelsen er deterministisk (Newtons lover pluss magnetisk tiltrekning pluss litt friksjon), og likevel har spørsmålet «hvilken magnet ender den over?» ikke noe glatt svar. Fargelegg hver startposisjon etter den endelige vinneren, og du avdekker en fraktal av tiltrekningsbassenger: røde, grønne og blå områder flettet sammen på alle skalaer, der hvert grensepunkt berører alle tre magnetene samtidig. Determinisme uten forutsigbarhet.",
+    },
     sat: {
       title: "Boolsk oppfyllbarhet (SAT)",
       tagline: "Problemet som ethvert vanskelig problem reduseres til",
