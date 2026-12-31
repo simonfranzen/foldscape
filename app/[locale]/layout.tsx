@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Cormorant_Garamond } from "next/font/google";
-import { Suspense } from "react";
 import "../globals.css";
 import { Nav } from "@/components/Nav";
-import { I18nProvider } from "@/lib/i18n/context";
+import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { Footer } from "@/components/Footer";
 import { palette } from "@/lib/visual/palette";
 import { TITLE_SUFFIX, languageAlternates } from "@/lib/og/metadata";
@@ -108,15 +107,14 @@ export default async function RootLayout({
         >
           {MESSAGES[locale].nav.skipToMain}
         </a>
-        {/* The Suspense boundary is kept so an async client hook below the
-            provider cannot take the whole shell down. */}
-        <Suspense fallback={null}>
-          <I18nProvider locale={locale}>
-            <Nav />
-            <div id="main">{children}</div>
-            <Footer />
-          </I18nProvider>
-        </Suspense>
+        {/* No Suspense boundary here: the locale chunk loads lazily, and with a
+            boundary the prerendered text would sit in a hidden block until a
+            script moves it into place. */}
+        <LocaleProvider locale={locale}>
+          <Nav />
+          <div id="main">{children}</div>
+          <Footer />
+        </LocaleProvider>
       </body>
     </html>
   );

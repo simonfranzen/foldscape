@@ -13,8 +13,7 @@ import type { StoryPage } from "@/lib/i18n/stories";
 const ACCENT = "text-signal-amber";
 
 // --------------------------------------------------------------------------
-// Per-locale story content. Hero copy lives in s.pages.sierpinski; everything
-// below the hero is authored here so the shared i18n bundles stay slim.
+// Per-locale story content, authored here so the shared i18n bundles stay slim.
 // --------------------------------------------------------------------------
 
 type RichStory = {

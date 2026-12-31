@@ -4,6 +4,7 @@ import Link from "@/components/LocaleLink";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/apollonian";
 import { ApollonianDescartes } from "@/components/ApollonianDescartes";
 import { ApollonianGasket } from "@/components/ApollonianGasket";
 import { palette } from "@/lib/visual/palette";
@@ -78,7 +79,7 @@ type RichStory = {
 const en: RichStory = {
   page: {
     pretitle: "Topic · Geometry",
-    title: "Apollonian Circle Packing",
+    title: "Apollonian Gasket",
     tagline: "Circles inside circles inside circles.",
     intro:
       "Start with three mutually tangent circles and a rule for what counts as tangent. The Explorer recursively fills every curved triangular gap with a new circle, then fills the smaller gaps in turn. Pick the starting curvatures and watch a gasket emerge that is fractal forever.",
@@ -1045,6 +1046,7 @@ export default function ApollonianStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/apollonian/explorer"
       accent={ACCENT}

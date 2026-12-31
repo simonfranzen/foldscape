@@ -4,6 +4,8 @@
 import type { Locale } from "./types";
 
 export interface UiDict {
+  // Label above the questions below a story hero; only locales with short answers need it.
+  shortAnswers?: string;
   further?: { label: string };
   applications?: { label: string; lead: string };
   sound?: { label: string };
@@ -67,6 +69,7 @@ export interface UiDict {
 }
 
 const en: UiDict = {
+  shortAnswers: "In short",
   mandel: {
     bookmarks: "Bookmarks",
     bookmarksInfo:
@@ -127,6 +130,7 @@ const en: UiDict = {
 };
 
 const de: UiDict = {
+  shortAnswers: "Kurz gesagt",
   mandel: {
     bookmarks: "Lesezeichen",
     bookmarksInfo:

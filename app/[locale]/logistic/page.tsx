@@ -2,6 +2,7 @@
 
 import Link from "@/components/LocaleLink";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/logistic";
 import { StoryPageShell } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { LogisticRTimeSeries } from "@/components/LogisticRTimeSeries";
@@ -809,6 +810,7 @@ export default function LogisticStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/logistic/explorer"
       accent={ACCENT}

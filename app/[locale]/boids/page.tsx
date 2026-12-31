@@ -2,6 +2,7 @@
 
 import Link from "@/components/LocaleLink";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/boids";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { BoidsDemo } from "@/components/BoidsDemo";
@@ -935,6 +936,7 @@ export default function BoidsStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/boids/explorer"
       accent={ACCENT}

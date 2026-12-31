@@ -2,6 +2,7 @@
 
 import Link from "@/components/LocaleLink";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/aizawa";
 import { palette } from "@/lib/visual/palette";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
@@ -810,6 +811,7 @@ export default function AizawaStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/aizawa/explorer"
       accent={ACCENT}

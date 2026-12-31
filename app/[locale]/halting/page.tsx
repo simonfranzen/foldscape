@@ -4,6 +4,7 @@ import Link from "@/components/LocaleLink";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/halting";
 import type { Locale } from "@/lib/i18n/types";
 import { Formula } from "@/components/Formula";
 import { HaltingTapeHero } from "@/components/signature/HaltingTapeHero";
@@ -155,6 +156,7 @@ export default function HaltingStoryPage() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={page}
       ctaHref="/halting/explorer"
       accent="text-signal-cyan"

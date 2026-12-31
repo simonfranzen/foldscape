@@ -36,13 +36,20 @@ Every "room" in the atlas is three things tied together by a `TopicId`:
 
 8 locales (`en, de, es, fr, it, pt, sv, no`). The `I18nProvider` in `lib/i18n/context.tsx` exposes via `useI18n()`:
 
-| key | source                                          | what it holds                                                |
-| --- | ----------------------------------------------- | ------------------------------------------------------------ |
-| `a` | `lib/i18n/atlas.ts`                             | Landing copy + per-topic title/tagline/body for atlas cards. |
-| `s` | `lib/i18n/stories.ts` (+ `stories.<locale>.ts`) | Long-form per-topic stories (where they're shared).          |
-| `u` | `lib/i18n/ui.ts`                                | Common UI strings (back, sound, further, applications).      |
-| `t` | `lib/i18n/messages.ts`                          | Nav/footer/hero/section labels.                              |
-| `b` | `lib/i18n/bodies.ts`                            | Body copy bundle.                                            |
+| key            | source                              | what it holds                                                       |
+| -------------- | ----------------------------------- | ------------------------------------------------------------------- |
+| `a`            | `lib/i18n/atlas.<locale>.ts`        | Landing copy + per-topic title/tagline/body for atlas cards.        |
+| `s`            | `lib/i18n/stories.<locale>.ts`      | Long-form stories of the pages without an inline `RICH_STORY`.      |
+| `applications` | `lib/i18n/applications.<locale>.ts` | "Where you meet it" entries per topic, same topics in every locale. |
+| `u`            | `lib/i18n/ui.ts`                    | Common UI strings (back, sound, further, applications).             |
+| `t`            | `lib/i18n/messages.ts`              | Nav/footer/hero/section labels.                                     |
+| `b`            | `lib/i18n/bodies.ts`                | Body copy bundle.                                                   |
+
+**A page downloads one language.** `lib/i18n/LocaleProvider.tsx` loads `providers/<locale>.tsx` as its own chunk, which bundles `a`, `s` and `applications`. Client code reads them from `useI18n()`; importing the `ATLAS` record there would ship all eight languages again. The layout has no Suspense boundary around the provider on purpose: with one, the prerendered text sits in a hidden block until a script reveals it.
+
+`<Reveal eager>` is for the lines a visitor sees first: visible from the first paint, without waiting for JavaScript.
+
+**Short answers** (`lib/short-answers/<topic>.ts`, EN + DE, rendered by `components/ShortAnswersPanel.tsx`) are plain questions and answers below the hero, worded the way people search. Pass them as `shortAnswers` to `<StoryPageShell>`.
 
 For topic-specific prose, the **inline `RICH_STORY: Record<Locale, RichStory>` pattern** (see `app/[locale]/banach/page.tsx`, `app/[locale]/lorenz/page.tsx`) is preferred over fattening the shared stories bundle. Same pattern extends to explorers: they declare a local `RICH_EXPLORER` keyed by `Locale` if they need a lot of UI strings.
 
@@ -92,7 +99,7 @@ KaTeX fonts are loaded from `public/fonts/` (the four hot variants are copied lo
 
 1. Add `TopicId` and a `TOPICS` entry in `lib/topics.ts`.
 2. Optionally add affinity edges in `lib/topicEdges.ts`.
-3. Atlas-card copy → EN in `lib/i18n/placeholders.ts`, the other seven locales in `lib/i18n/atlas.ts` (a test rejects cards left in English).
+3. Atlas-card copy → EN in `lib/i18n/placeholders.ts`, the other seven locales in `lib/i18n/atlas.<locale>.ts` (a test rejects cards left in English).
 4. `app/[locale]/<topic>/page.tsx`: start from `app/[locale]/apollonian/page.tsx` (simple) or `app/[locale]/banach/page.tsx` (full inline `RICH_STORY` pattern). Use `<StoryPageShell>` for the hero; pass a `signature` if the topic has a hero artefact.
 5. `app/[locale]/<topic>/explorer/page.tsx` for the interactive room, plus `lib/explorer-guides/<topic>.ts` (EN + DE) wired in via `ExplorerGuideSection` / `ExplorerHelpButton`, and `layout.tsx` files with `generateMetadata` (copy `app/[locale]/lorenz/`). Register the sub-room in `lib/seo/routes.ts` and give it an EN and DE search title in `lib/seo/roomTitles.ts`. Meta descriptions go into `lib/seo/descriptions.ts` (EN) and `lib/seo/descriptions.localised.ts` (the other seven).
 6. Demo components under `components/<Topic>...tsx`.
