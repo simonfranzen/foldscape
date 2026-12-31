@@ -4,6 +4,7 @@ import Link from "@/components/LocaleLink";
 import { StoryPageShell, StoryCard } from "@/components/StoryPageShell";
 import { Reveal } from "@/components/Reveal";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/chaosgame";
 import { ChaosGameLive } from "@/components/ChaosGameLive";
 import { ChaosGameBarnsleyFern } from "@/components/ChaosGameBarnsleyFern";
 import type { Locale } from "@/lib/i18n/types";
@@ -947,6 +948,7 @@ export default function ChaosGameStory() {
 
   return (
     <StoryPageShell
+      shortAnswers={SHORT_ANSWERS}
       page={heroPage}
       ctaHref="/chaosgame/explorer"
       accent={ACCENT}

@@ -23,7 +23,7 @@ export const TOPIC_SEO: Record<TopicId, TopicSeoCopy> = {
       "Conway's Game of Life explained: four simple rules on a grid give rise to gliders, oscillators, glider guns and even a Turing machine. Run it in a live sandbox.",
   },
   nand: {
-    title: "NAND and the Sheffer Stroke",
+    title: "NAND Gate and Sheffer Stroke",
     description:
       "Why the NAND gate (the Sheffer stroke) is functionally complete: AND, OR, NOT and XOR can all be built from NAND alone. Wire your own circuits in the builder.",
   },

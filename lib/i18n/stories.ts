@@ -155,7 +155,7 @@ const en: StoriesDict = {
     },
     nand: {
       pretitle: "Topic · Logic",
-      title: "The Sheffer Stroke",
+      title: "NAND Gate and Sheffer Stroke",
       tagline: "One gate is enough for all of digital logic.",
       intro:
         "The NAND gate is the simplest computer hardware you can hold in your head. The Builder lets you swap between gates and watch their NAND skeleton update in real time.",
@@ -1496,7 +1496,7 @@ const de: StoriesDict = {
     },
     nand: {
       pretitle: "Thema · Logik",
-      title: "Der Sheffer-Strich",
+      title: "NAND-Gatter und Sheffer-Strich",
       tagline: "Ein Gatter genügt für die gesamte digitale Logik.",
       intro:
         "Das NAND-Gatter ist die einfachste Computerhardware, die du dir vorstellen kannst. Im Builder wechselst du zwischen Gattern und siehst live, wie ihr NAND-Skelett darunter aktualisiert.",

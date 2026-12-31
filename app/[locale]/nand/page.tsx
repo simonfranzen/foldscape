@@ -2,6 +2,8 @@
 
 import Link from "@/components/LocaleLink";
 import { useI18n } from "@/lib/i18n/context";
+import { SHORT_ANSWERS } from "@/lib/short-answers/nand";
+import { ShortAnswersPanel } from "@/components/ShortAnswersPanel";
 import { Reveal } from "@/components/Reveal";
 import { StoryCard } from "@/components/StoryPageShell";
 import { NandTruthTable } from "@/components/NandTruthTable";
@@ -1274,6 +1276,8 @@ export default function NandStory() {
           </div>
         </Reveal>
       </section>
+
+      <ShortAnswersPanel answers={SHORT_ANSWERS} accent={ACCENT} />
 
       {/* Encounter: three approachable cards */}
       <section className="mx-auto mb-32 max-w-5xl space-y-10">
