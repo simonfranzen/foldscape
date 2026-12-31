@@ -9,6 +9,7 @@ import { palette } from "@/lib/visual/palette";
 import { TITLE_SUFFIX, languageAlternates } from "@/lib/og/metadata";
 import { JsonLd, siteJsonLd } from "@/lib/seo/jsonld";
 import { ATLAS } from "@/lib/i18n/atlas";
+import { LOCALISED_DESCRIPTIONS } from "@/lib/seo/descriptions.localised";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/types";
 import { localePath, resolveLocale, type LocaleParams } from "@/lib/i18n/paths";
@@ -28,15 +29,15 @@ const SITE_TITLE = "Foldscape · an atlas of mathematical curiosities";
 const SITE_DESCRIPTION =
   "An interactive atlas of mathematical curiosities: fractals, chaos, logic and computation. Explore the Mandelbrot set, Conway's Game of Life, Lorenz, Fourier and more.";
 
-// Home-page copy per locale. English keeps its hand-written search copy;
-// the other locales reuse their translated landing text.
+// Home-page search copy per locale.
 function siteCopy(locale: Locale): { title: string; description: string } {
   if (locale === DEFAULT_LOCALE) return { title: SITE_TITLE, description: SITE_DESCRIPTION };
-  const { pretitle, subtitle, hook } = ATLAS[locale].landing;
+  const { pretitle } = ATLAS[locale].landing;
   const tagline = pretitle.replace(/^Foldscape:\s*/, "");
-  const text = `${subtitle} ${hook}`.replace(/\s+/g, " ").trim();
-  const description = text.length <= 158 ? text : `${text.slice(0, text.lastIndexOf(" ", 157))}…`;
-  return { title: `Foldscape · ${tagline}`, description };
+  return {
+    title: `Foldscape · ${tagline}`,
+    description: LOCALISED_DESCRIPTIONS[locale].home,
+  };
 }
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
