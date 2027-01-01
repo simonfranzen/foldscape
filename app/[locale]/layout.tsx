@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Cormorant_Garamond } from "next/font/google";
+import "../fonts.css";
 import "../globals.css";
 import { Nav } from "@/components/Nav";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
@@ -13,15 +13,15 @@ import { MESSAGES } from "@/lib/i18n/messages";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/types";
 import { localePath, resolveLocale, type LocaleParams } from "@/lib/i18n/paths";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
+// Text fonts of the first screen; the other subsets load when a page needs them.
+const PRELOADED_FONTS = [
+  "inter-latin",
+  "jetbrains-mono-latin",
+  "cormorant-garamond-latin",
+  "cormorant-garamond-italic-latin",
+  "KaTeX_Main-Regular",
+  "KaTeX_Math-Italic",
+];
 
 const SITE_URL = "https://foldscape.zauberware.com";
 const SITE_TITLE = "Foldscape · an atlas of mathematical curiosities";
@@ -77,27 +77,20 @@ export default async function RootLayout({
 }: { children: React.ReactNode } & LocaleParams) {
   const locale = await resolveLocale(params);
   return (
-    <html lang={locale} className={`${inter.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang={locale}>
       <head>
-        {/* Preload the two KaTeX fonts that every formula on the site uses.
-            Without this, the browser only discovers them after KaTeX hydrates
-            and writes its HTML in a useEffect, too late to avoid a visible
-            FOIT/swap. Combined with font-display: swap (see globals.css) this
-            removes the "weird-looking formula for half a second" symptom. */}
-        <link
-          rel="preload"
-          href="/fonts/KaTeX_Main-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/KaTeX_Math-Italic.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+        {/* KaTeX needs the preload most: the browser only discovers those two
+            fonts after hydration, too late to avoid a visible swap. */}
+        {PRELOADED_FONTS.map((name) => (
+          <link
+            key={name}
+            rel="preload"
+            href={`/fonts/${name}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
         <JsonLd data={siteJsonLd()} />
       </head>
       <body className="noise overflow-x-hidden bg-ink-950 text-ink-100 antialiased">
