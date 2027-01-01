@@ -87,9 +87,11 @@ span[role="math"]:empty {
 }
 
 :root {
-  --font-inter: "Inter", ui-sans-serif, system-ui;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-serif: "Cormorant Garamond", "Times New Roman", ui-serif, Georgia;
+  --font-inter: "Inter", "Inter Fallback", ui-sans-serif, system-ui;
+  --font-mono:
+    "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif:
+    "Cormorant Garamond", "Cormorant Garamond Fallback", "Times New Roman", ui-serif, Georgia;
 }
 
 html,

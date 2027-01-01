@@ -78,6 +78,8 @@ For topic-specific prose, the **inline `RICH_STORY: Record<Locale, RichStory>` p
 - `aria-label` set to a best-effort speakable form of the LaTeX (overrideable via prop).
 - Empty `span[role="math"]` gets a `min-height` CLS guard from `globals.css`.
 
+The text fonts (Inter, JetBrains Mono, Cormorant Garamond) are declared in `app/fonts.css` and served from `public/fonts/`. Do not go back to `next/font/google`: it downloads the fonts during every build, and a failed download breaks CI and the deploy.
+
 KaTeX fonts are loaded from `public/fonts/` (the four hot variants are copied locally) with `font-display: swap` overrides + `<link rel="preload">` in `app/[locale]/layout.tsx`. This kills the FOIT that the upstream `font-display: block` produces. **Don't revert this**: it's the fix for "formulas look weird for half a second".
 
 ### Accessibility + motion
